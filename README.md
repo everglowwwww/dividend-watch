@@ -8,7 +8,7 @@
 
 GitHub Actions 每天北京时间 21:37 采集五份官方数据，保留以交易日为键的全量 daily.json，写入检查状态并提交归档。随后构建网页，发布到同一个 here.now 站点，读回 snapshot.json 校验 SHA-256。网站不向手机提供任何密钥，手机也无需直接访问 GitHub、中证或中债接口。
 
-仓库 Secret HERENOW_API_KEY 为专用发布密钥，Variable HERENOW_SITE_SLUG 为固定站点标识。未配置时只归档。不要把密钥放进网页、变量、日志或提交记录。
+仓库 Secret HERENOW_API_KEY 为专用发布密钥，Variable HERENOW_SITE_SLUG 为固定站点标识。凭据缺失时仍保留归档，将发布步骤标为失败以触发通知。不要把密钥放进网页、变量、日志或提交记录。
 
 手动运行可在 Actions 选择 Dividend daily update，再选择 Run workflow。停止可选择 Disable workflow。若运行失败，查看步骤和 data/status.json 的 errors、checked、dates。网页也显示最近检查时间和交易日期。GitHub 调度可能延后或丢弃，计划时间不是到达承诺。
 
@@ -25,3 +25,16 @@ GitHub Actions 每天北京时间 21:37 采集五份官方数据，保留以交�
 本机准备可安装 requirements.txt 后运行 python scripts/build.py，dist/ 为可发布文件。node tests/site.cjs 检查桌面和手机的指数切换、图表、云端状态和手册，PLAYWRIGHT_MODULE 可指定 playwright-core 路径，TEST_URL 指向运行中的站点。test_publish.py 为早期独立测试的历史脚本，不被定时任务调用。
 
 免费托管账户的固定站点不设自动过期。平台规则和额度可能改变，应保留私有仓库作为可迁移的数据源。公开站点展示指数信息和历史数据，不包含个人持仓和账号资料。
+
+
+## 更新失败提醒
+
+GitHub Actions 的失败通知发送到账号已验证的默认通知邮箱，可在 GitHub Settings → Notifications → Actions 查看。已核对当前账号启用 Email 和 On GitHub，并选择只提醒失败。这里不保存邮箱密码或另行注册邮件服务。原有每日采集/发布错误、超时会产生工作流失败通知。
+
+另有 watch.yml 独立巡检，每天北京时间03:47、09:47、15:47、21:47检查正式网站。检测无法访问、采集错误标记、状态和数据不一致、超过30小时未刷新，以及交易日数据落后。周末和休市日使用上交所年度休市安排，交易日当晚23:00以前允许官方数据发布延迟，23:00以后应已包含当天数据。巡检发现异常将失败并触发同一邮件通知，持续异常会在后续巡检继续提醒。
+
+年度休市缓存位于 data/trading-calendar.json，新年份缺失时从上交所年度休市页面读取并严格校验。无法确认日历覆盖时巡检会报错，不把未知日期当正常。若交易所改版应更新解析逻辑。
+
+手动打开“红利观察更新巡检”，Run workflow。test_alert默认false。设为true只演练一封失败通知，工作流会预期失败，名称含【测试提醒】，不修改网站或历史。恢复普通检查时将其设回false。
+
+提醒依赖GitHub通知服务及邮箱投递，需留意垃圾邮件。巡检与采集仍同属GitHub，若其整个平台、账号或全部定时任务同时不可用，无法保证这套巡检自行发出通知。要覆盖这种风险，需要另一个平台的外部监控，当前没有引入。
