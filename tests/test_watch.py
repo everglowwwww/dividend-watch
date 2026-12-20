@@ -36,6 +36,6 @@ class MonitorTests(unittest.TestCase):
   with patch('watch.requests.get',side_effect=requests.Timeout),patch('watch.time.sleep'):
    with self.assertRaises(RuntimeError):fetch_json('https://example.test')
  def test_alert_exercise(self):
-  with patch.dict('os.environ',{'TEST_ALERT':'true'}),patch('watch.fetch_json') as read:
+  with patch.dict('os.environ',{'TEST_ALERT':'true'}),patch('watch.fetch_json') as read,patch('builtins.print'):
    self.assertEqual(main(),1);read.assert_not_called()
 if __name__=='__main__':unittest.main()

@@ -29,7 +29,7 @@ const {chromium}=require(process.env.PLAYWRIGHT_MODULE||'playwright-core');
    await p.locator('#dismiss').click();
    await p.locator('#chooseLines').click();assert(await p.locator('#lines').isVisible());
    await p.locator('#help').click();await p.waitForSelector('#asof');
-   await p.waitForFunction(()=>document.querySelector('#asof').textContent.includes('2026'));
+   await p.waitForFunction(()=>/^\d{4}-\d{2}-\d{2} 收盘$/.test(document.querySelector('#asof').textContent));
    assert.equal(await p.locator('#priceCompare tbody tr').count(),5);
    assert.equal(await p.locator('#gradeStandard tbody tr').count(),5);
    assert.equal(await p.locator('.threshold-card').count(),4);

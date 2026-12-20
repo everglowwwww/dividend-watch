@@ -5,3 +5,5 @@ __pycache__/
 .vercel/
 dist/
 hosting-auth.json
+node_modules/
+.venv/

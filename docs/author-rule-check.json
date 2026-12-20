@@ -1,0 +1,10 @@
+{
+  "checked": "2026-12-20T07:38:30.845Z",
+  "source": "https://hongli-valuation.app.workbuddy.host/",
+  "htmlSha256": "52d765edd09c830eccb3ac9f1185b3930f972f6d17ecfc6242f9d1b87c6436c1",
+  "comparison": "Same local observations supplied to both public original functions and our functions, not a comparison of live datasets",
+  "matchedLatestMetricWindows": 40,
+  "matchedGradeBoundaryCases": 10,
+  "maxFloatingDifference": 7.105427357601002e-15,
+  "homeWindow": "Always ten years; original table changes with range selector"
+}
