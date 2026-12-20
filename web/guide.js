@@ -9,6 +9,22 @@ const study=JSON.parse($('btData').textContent)
 const percent=x=>fixed(x*100)+'%'
 const money=x=>Math.round(x).toLocaleString('zh-CN')
 const dateLabel=d=>d.slice(0,4)+'-'+d.slice(4,6)+'-'+d.slice(6)
+const gradeNames=['严重低估','低估','合理','高估','严重高估']
+const thresholdNumber=x=>Number(x.toFixed(4)).toLocaleString('en-US',{minimumFractionDigits:2,maximumFractionDigits:4})
+function standards(name){
+  const {rows,r,p}=view
+  $('thresholdPeriod').textContent=`${name} · ${dateLabel(rows[0][0])} 至 ${dateLabel(r[0])} · ${rows.length} 个有效交易日。切换上方指数可查看另一套范围。`
+  $('valuationThresholds').innerHTML=[[5,'股息率差','个百分点'],[3,'股息率2','%'],[4,'盈利收益率差','个百分点'],[2,'市盈率2','倍']].map(([k,label,unit])=>{
+    const segments=stats.bands(rows,k),current=stats.level(p[k])
+    const range=({min,max})=>min===null?'x &lt; '+thresholdNumber(max):max===null?'x ≥ '+thresholdNumber(min):thresholdNumber(min)+' ≤ x &lt; '+thresholdNumber(max)
+    return `<div class="threshold-card" data-metric="${k}"><h4>${label}<span>${unit}</span></h4><p>当前 <b>${thresholdNumber(r[k])}${unit}</b> · <span class="badge l${current}">${gradeNames[current]}</span><br><span class="hint">十年估值分位 ${fixed(p[k])}%</span></p><table class="study"><thead><tr><th scope="col">估值分档</th><th scope="col">指标范围</th></tr></thead><tbody>${gradeNames.map((text,i)=>`<tr class="${i===current?'current-band':''}"><th scope="row">${text}${i===current?' · 当前':''}</th><td>${segments.filter(s=>s.level===i).map(range).join(' 或 ')||'并列值跨档，无对应区间'}</td></tr>`).join('')}</tbody></table></div>`
+  }).join('')
+  const count=rows.filter(row=>row[5]<=r[5]).length
+  $('whyGrade').textContent=`以${name}的股息率差为例，${rows.length} 个交易日中，有 ${count} 天的利差不高于当前 ${thresholdNumber(r[5])} 个百分点。估值分位为 100% − ${count} ÷ ${rows.length} × 100% ≈ ${fixed(p[5])}%，落入“${gradeNames[stats.level(p[5])]}”档。这就是首页标签的计算依据。`
+  const hypotheticSpread=Math.round((5-r[8])*10000)/10000
+  const hypotheticalYield=view.d[3].rank(5),hypotheticalRank=view.d[5].rank(hypotheticSpread)
+  $('fivePercent').textContent=`按本期${name}的历史样本，假设股息率恰好是 5%，股息率估值分位为 ${fixed(hypotheticalYield)}%，属于“${gradeNames[stats.level(hypotheticalYield)]}”。按当日国债利率 ${thresholdNumber(r[8])}% 计算，股息率差为 ${thresholdNumber(hypotheticSpread)} 个百分点，分位为 ${fixed(hypotheticalRank)}%，属于“${gradeNames[stats.level(hypotheticalRank)]}”。这说明固定收益水平参照和历史分档可能给出不同的信息。`
+}
 function grid(headers,rows){
   return '<table class="study"><thead><tr>'+headers.map(h=>`<th scope="col">${h}</th>`).join('')+
     '</tr></thead><tbody>'+rows.map(([name,...data])=>`<tr><th scope="row">${name}</th>${data.map(v=>`<td>${v}</td>`).join('')}</tr>`).join('')+'</tbody></table>'
@@ -59,6 +75,7 @@ function show(){
   const d=r[0]
   $('asof').textContent=`${d.slice(0,4)}-${d.slice(4,6)}-${d.slice(6)} 收盘`
   const name=$('which').selectedOptions[0].text
+  standards(name)
   document.querySelectorAll('[data-num]').forEach(el=>{
     const k=+el.dataset.num
     el.textContent=fixed(r[k])+([7,3].includes(k)?'%':' 倍')

@@ -29,10 +29,36 @@
   </section>
   <div class="reading">
     <aside><div class="toc" aria-label="手册目录">
-      <a href="#price">点位分位与估值</a><a href="#dividend">股息率1 和 2</a><a href="#multiple">市盈率1 和 2</a><a href="#spread">国债与两项利差</a><a href="#rank">历史分位</a><a href="#rules">买入判断规则</a><a href="#backtest">历史回测</a><a href="#limits">风险与数据来源</a>
+      <a href="#standards">低估与高估标准</a><a href="#price">点位分位与估值</a><a href="#dividend">股息率1 和 2</a><a href="#multiple">市盈率1 和 2</a><a href="#spread">国债与两项利差</a><a href="#rank">历史分位</a><a href="#rules">买入判断规则</a><a href="#backtest">历史回测</a><a href="#limits">风险与数据来源</a>
     </div></aside>
     <article class="book-body">
       <div class="example-head"><label>示例指数<select id="which" aria-label="示例指数"><option value="H30269">红利低波</option><option value="000922">中证红利</option></select></label><span id="asof" class="hint">正在读取收盘数据</span></div>
+      <section id="standards">
+        <h2>低估、合理、高估，按什么标准？</h2>
+        <p>看板的“低估”表示<strong>相对同一指数近十年历史，估值处于偏便宜的一段</strong>。它不等于测算出企业内在价值，也不代表未来必然上涨。“合理”表示历史中间区间，不代表经过定价模型验证的公允价值。</p>
+        <p>我们沿用你提供的《红利基金加权估值跟踪方法》的历史分位分档，并在程序中明确边界。这是一套可复核的历史比较规则，非中证官方评级，也没有把这些分界线认定为最优买点。</p>
+        <div class="standard-scroll"><table class="study" id="gradeStandard"><thead><tr><th scope="col">估值分档</th><th scope="col">估值分位 p</th><th scope="col">在历史中的含义</th></tr></thead><tbody>
+          <tr><th scope="row">严重低估</th><td>p &lt; 10%</td><td>位于偏便宜的约一成</td></tr>
+          <tr><th scope="row">低估</th><td>10% ≤ p &lt; 30%</td><td>位于偏便宜的约一至三成</td></tr>
+          <tr><th scope="row">合理</th><td>30% ≤ p ≤ 70%</td><td>位于历史中间约四成</td></tr>
+          <tr><th scope="row">高估</th><td>70% &lt; p ≤ 90%</td><td>位于偏贵的约一至三成</td></tr>
+          <tr><th scope="row">严重高估</th><td>p &gt; 90%</td><td>位于偏贵的约一成</td></tr>
+        </tbody></table></div>
+        <p>市盈率越低，买入同样盈利的成本越少。股息率和两项利差越高，当前价格对应的分红、盈利或相对国债的差距越大。因此我们把后三项的分位反转，让四个指标都满足<strong>估值分位越低，相对历史越便宜</strong>。</p>
+        <div class="formula">市盈率分位 = 历史值 ≤ 当前值的交易日数 ÷ 样本天数 × 100%<br>股息率及利差的估值分位 = 100% − 上述比例</div>
+        <p class="hint">样本取当前收盘日往前十个日历年内的有效交易日，包含当日，每天等权。并列值一律计入“≤”，分位四舍五入到两位小数后分档，与首页共用同一算法。两只指数各算各的，不共用数值门槛。</p>
+        <h3>换成具体数值，分别是多少？</h3>
+        <p class="hint" id="thresholdPeriod">正在读取最新区间…</p>
+        <div class="threshold-grid" id="valuationThresholds" aria-live="polite"></div>
+        <p class="hint">范围中的 x 是该项指标值。“≤”包含边界，“&lt;”不包含边界。数值边界由首页的实际排名反推，包含并列值处理，每天随样本变化。历史走势图的插值分位参考线在边界处可能略有不同。市盈率仅用于有效正值。</p>
+        <div class="live" id="whyGrade"></div>
+        <h3>股息率达到 5%，就该买入吗？</h3>
+        <p>5% 可以作为你希望获得的<strong>历史分红水平参照</strong>。按这个比例，1 万元对应约 500 元年度现金股息，未来分红和基金实际派息可能变化。这个参照未被设为本工具的买入条件，不能单独决定低估。</p>
+        <p>还要同时看它在本指数历史中处于什么位置，以及当前国债利率。假设股息率都是 5%，国债利率为 2% 时，股息率差是 3 个百分点；国债利率为 4% 时，差值只有 1 个百分点。</p>
+        <div class="live" id="fivePercent"></div>
+        <p>利差扩大可能来自股价下跌、分红增加，也可能只因为国债利率下降。盈利收益率差中的企业利润并非会全部派给你的现金，它和股息率差共用国债利率，不能视为两项互相独立的风险验证。</p>
+        <p><strong>单项低估与买入参考分别判断。</strong> 先按上述标准给各项指标分档，再按<a href="#rules">买入判断规则</a>检查利差是否为正、其他指标是否偏贵，以及是否有第二项支持。点位分位不参与估值分档。</p>
+      </section>
       <section id="price">
         <h2>点位高，就一定贵吗？</h2>
         <p><strong>点位分位</strong>回答的是，当前收盘点位高于历史上多少比例的交易日？用区间内收盘点位严格低于当前值的天数，除以区间内全部有效交易日数。相同点位和当日都计入总天数。点位分位不参与买入判断。</p>

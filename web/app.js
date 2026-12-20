@@ -127,7 +127,7 @@ function render(){
   $('cards').innerHTML=core.map(k=>{
     const p=view.p[k]
     return `<div class="metric" style="--color:${colors[k]}">
-      <div class="metric-label"><a href="/guide.html?code=${code}#m${k}" title="了解${labels[k]}">${labels[k]}${icon('info')}</a>${badge(p)}</div>
+      <div class="metric-label"><a href="/guide.html?code=${code}#m${k}" title="了解${labels[k]}">${labels[k]}${icon('info')}</a><a href="/guide.html?code=${code}#standards" title="查看${labels[k]}的估值分档标准">${badge(p)}</a></div>
       <button class="card" data-key="${k}" aria-label="查看${labels[k]}走势" title="查看${labels[k]}历史走势">
         <span class="reading-value">${fmt(last[k])}<small>${units[k]}</small></span>
         <span class="trace" title="最近 60 个交易日">${spark(k)}</span>

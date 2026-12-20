@@ -4,7 +4,7 @@ const {chromium}=require(process.env.PLAYWRIGHT_MODULE||'playwright-core');
  const base=process.env.TEST_URL||'http://127.0.0.1:8794';
  const browser=await chromium.launch({channel:'chrome',headless:true});
  try{
-  for(const width of [390,1360]){
+  for(const width of [320,390,1360]){
    const p=await browser.newPage({viewport:{width,height:900},isMobile:width<600,hasTouch:width<600});
    const errors=[];p.on('pageerror',e=>errors.push(e.message));
    await p.goto(base,{timeout:30000});await p.waitForSelector('.card',{timeout:20000});
@@ -19,6 +19,16 @@ const {chromium}=require(process.env.PLAYWRIGHT_MODULE||'playwright-core');
    await p.locator('#help').click();await p.waitForSelector('#asof');
    await p.waitForFunction(()=>document.querySelector('#asof').textContent.includes('2026'));
    assert.equal(await p.locator('#priceCompare tbody tr').count(),5);
+   assert.equal(await p.locator('#gradeStandard tbody tr').count(),5);
+   assert.equal(await p.locator('.threshold-card').count(),4);
+   assert.equal(await p.locator('.threshold-card tbody tr').count(),20);
+   assert.equal(await p.locator('.current-band').count(),4);
+   assert.match(await p.locator('#whyGrade').innerText(),/中证红利/);
+   const before=await p.locator('#valuationThresholds').innerText();
+   await p.locator('#which').selectOption('H30269');
+   assert.notEqual(await p.locator('#valuationThresholds').innerText(),before);
+   assert.match(await p.locator('#whyGrade').innerText(),/红利低波/);
+   assert.match(await p.locator('#fivePercent').innerText(),/假设股息率恰好是 5%/);
    assert.equal(await p.evaluate(()=>document.documentElement.scrollWidth>innerWidth+1),false);
    assert.deepEqual(errors,[]);
    console.log('Passed dashboard, index switching, history chart, cloud status and guide',width);

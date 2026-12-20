@@ -194,6 +194,17 @@ input{width:100%;min-width:0;padding:10px 12px;border:1px solid #414143;backgrou
 .study td{color:#eeeef2}
 .study tbody th{color:#c2c2c9}
 .study tbody tr:last-child>*{border-bottom:1px solid var(--hair)}
+.threshold-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;margin-top:18px}
+.threshold-card{min-width:0;border:1px solid var(--edge);border-radius:14px;padding:18px}
+.threshold-card h4{margin:0;color:#f6f6f8;font-size:16px}
+.threshold-card h4>span{float:right;color:var(--muted);font-size:12px;font-weight:400}
+.threshold-card .study th:first-child{width:42%}
+.threshold-card .study :is(th,td){font-size:12px;overflow-wrap:anywhere}
+.threshold-card .study td{font-variant-numeric:tabular-nums}
+.threshold-card .current-band>*{color:#ff9b4b;font-weight:600}
+.standard-scroll .study th:first-child{width:25%}
+.standard-scroll .study th:nth-child(2){width:32%}
+@media(max-width:1000px){.threshold-grid{grid-template-columns:1fr}}
 #btEvents .study th:first-child{width:33%}
 #btEvents .study tbody tr:nth-child(3)>*{color:#ffa163}
 .bt-controls{display:flex;justify-content:space-between;gap:8px;margin-top:18px;flex-wrap:wrap}

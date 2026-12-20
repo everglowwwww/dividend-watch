@@ -28,6 +28,24 @@ const stats = (() => {
     return {rank, at, current:rank(rows.at(-1)[k])}
   }
   const level = p=>p<10?0:p<30?1:p<=70?2:p<=90?3:4
-  return {windowOf,distribution,level}
+  // Invert the same empirical ranks used by the dashboard, including ties and rounding.
+  function bands(rows,k) {
+    const d=distribution(rows,k)
+    const values=[...new Set(rows.map(r=>r[k]).filter(Number.isFinite))].sort((a,b)=>a-b)
+    if(!values.length)return []
+    const result=[]
+    let previous=reversed(k)?4:0, lower=null
+    for(const value of values){
+      const next=level(d.rank(value))
+      if(next!==previous){
+        result.push({level:previous,min:lower,max:value})
+        lower=value
+        previous=next
+      }
+    }
+    result.push({level:previous,min:lower,max:null})
+    return result
+  }
+  return {windowOf,distribution,level,bands}
 })()
 if(typeof module!=='undefined') module.exports=stats

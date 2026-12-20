@@ -1,5 +1,5 @@
 """Build the dashboard using a validated archive. Never copy credentials or source files."""
-import json, math, shutil
+import hashlib, json, math, shutil
 from datetime import datetime
 from pathlib import Path
 
@@ -27,6 +27,13 @@ def build():
     dest.mkdir()
     for name in ASSETS:
         shutil.copyfile(Path('web')/name,dest/name)
+    for page in ('index.html','guide.html'):
+        content=(dest/page).read_text()
+        for asset in ASSETS:
+            if asset.endswith(('.js','.css')):
+                version=hashlib.sha256((dest/asset).read_bytes()).hexdigest()[:12]
+                content=content.replace('="/'+asset+'"','="/'+asset+'?v='+version+'"')
+        (dest/page).write_text(content)
     (dest/'snapshot.json').write_text(json.dumps(snap,ensure_ascii=False,allow_nan=False,separators=(',',':'))+'\n')
     (dest/'robots.txt').write_text('User-agent: *\nDisallow: /\n')
     (dest/'health.json').write_text(json.dumps(dict(checked=status['checked'],run=status['run'],ok=status['ok'],total={c:len(rows) for c,rows in series.items()},last={c:rows[-1][0] for c,rows in series.items()})))
