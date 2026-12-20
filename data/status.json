@@ -1,6 +1,6 @@
 {
-  "checked": "2026-12-20T15:25:18+08:00",
-  "run": "local",
+  "checked": "2026-12-20T15:26:18+08:00",
+  "run": "50596344224",
   "dates": {
     "H30269": [
       "20261218",
@@ -17,7 +17,7 @@
     "H30269": 0,
     "000922": 0
   },
-  "trigger": "local",
+  "trigger": "workflow_dispatch",
   "sources": {
     "bond": {
       "count": 44,
