@@ -123,7 +123,9 @@ const errors=[]
  await click('.brand')
  await click('#motion')
  await page.locator('.picture').evaluate(el=>el.scrollIntoView({block:'center',behavior:'instant'}))
- // A user-stopped carousel must stay stopped after global motion is restored.
+ // Manual navigation keeps autoplay enabled. Only the pause button stops it.
+ assert.equal(await text('#gallery-auto'),'暂停轮播')
+ await click('#gallery-auto')
  assert.equal(await text('#gallery-auto'),'播放轮播')
  await click('#gallery-auto')
  await page.waitForFunction(()=>document.querySelector('.count').textContent==='01 / 06',null,{timeout:8500})

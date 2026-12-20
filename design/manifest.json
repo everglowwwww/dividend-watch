@@ -166,12 +166,12 @@
       "sha256": "1a483d78069825d618ca9bd0cfdc93f44fea20f620bd80d541d18c5ea0f696b1"
     },
     "design/intro-v01/README.md": {
-      "bytes": 3347,
-      "sha256": "33a5178e17784267ce57458b2943c975cff98565e4f27e677897f61a257d2f23"
+      "bytes": 3893,
+      "sha256": "4f65374a82266ef17f6239bdea9f3ea2491e3d069b37815040e456cf63f3b48d"
     },
     "design/intro-v01/check.cjs": {
-      "bytes": 7242,
-      "sha256": "23fa499d6e5ba8b4c38a01bb2b8beb5c2d6fe698bdf878ce94be3ae916319bfd"
+      "bytes": 7329,
+      "sha256": "4639e77672aa06d8404fedf5a116b94da7459b3dde4281a9bd1c8b4a96542190"
     },
     "design/intro-v01/interactions.cjs": {
       "bytes": 7412,
@@ -588,6 +588,10 @@
     "design/inputs/README.md": {
       "bytes": 870,
       "sha256": "54d8f867f33dcd07b21a5571306e2fd8608e4d3e09159dd5ebbdcc0a74c0e40e"
+    },
+    "design/intro-v01/carousel-check.cjs": {
+      "bytes": 2357,
+      "sha256": "757d0eea375991092a6f57dd24c79a3eba006414b15f382af56c28cd716c8ba8"
     }
   }
 }

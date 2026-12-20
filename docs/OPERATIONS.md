@@ -16,7 +16,7 @@
 git fetch origin gh-pages
 tree=$(git rev-parse HEAD:showcase)
 release=$(git commit-tree "$tree" -p origin/gh-pages -m "Publish Showcase from $(git rev-parse --short HEAD)")
-git push --atomic origin main "$release:refs/heads/gh-pages"
+git push --atomic origin main "${release}:refs/heads/gh-pages"
 ```
 
 **自动更新**

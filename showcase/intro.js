@@ -106,16 +106,24 @@ all('.choice').forEach(group => {
 readGauge()
 
 const steps = all('.steps button'), dialog = $('#lightbox')
-let pos = 0, cycling = true, timer, tourVisible = false, manualCycle = false
+let pos = 0, cycling = true, timer, tourVisible = false, manualCycle = false, progress
 function schedule() {
   clearTimeout(timer)
+  if (progress) progress.cancel()
   const enabled = cycling && (!still || manualCycle)
   $('#gallery-auto').textContent = enabled ? '暂停轮播' : '播放轮播'
-  if (enabled && tourVisible && !document.hidden && !dialog.open)
-    timer = setTimeout(()=>slide(pos+1,false),6500)
+  const running = enabled && tourVisible && !document.hidden && !dialog.open
+  $('#gallery-state').textContent = !enabled
+    ? (still && !manualCycle ? '动效已暂停，点播放轮播开始' : '已暂停，可手动切换')
+    : running ? '每 4.5 秒自动切换' : dialog.open ? '查看大图中，关闭后继续轮播' : '进入图集后自动轮播'
+  if (running) {
+    progress = $('.gallery-progress i').animate(
+      [{transform:'scaleX(0)'},{transform:'scaleX(1)'}],
+      {duration:4500,easing:'linear',fill:'forwards'})
+    timer = setTimeout(()=>slide(pos+1,false),4500)
+  }
 }
 function slide(index, manual=true) {
-  if (manual) cycling=false
   pos=(index+steps.length)%steps.length
   steps.forEach((b,i)=>pressed(b,i===pos))
   for (const img of [$('#frame'),$('#large')]) {
