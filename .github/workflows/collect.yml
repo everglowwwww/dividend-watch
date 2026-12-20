@@ -27,8 +27,8 @@ jobs:
           HERENOW_SITE_SLUG: ${{ vars.HERENOW_SITE_SLUG }}
         run: |
           if [ -z "$HERENOW_API_KEY" ] || [ -z "$HERENOW_SITE_SLUG" ]; then
-            echo 'Hosting account setup pending. Archive is saved.'
-            exit 0
+            echo '::error::Hosting credentials missing. Archive is saved, but website was not updated.'
+            exit 1
           fi
           python scripts/build.py
           python scripts/publish.py
