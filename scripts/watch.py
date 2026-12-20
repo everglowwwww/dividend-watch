@@ -36,7 +36,7 @@ def fetch_json(url):
 
 def main():
     if os.getenv('TEST_ALERT','false').lower()=='true':
-        print('::error::【测试提醒】这是红利观察失败通知演练，正式采集与网站均未修改。')
+        print('::error::【测试提醒】这是红利指数观察失败通知演练，正式采集与网站均未修改。')
         return 1
     slug=os.environ.get('HERENOW_SITE_SLUG','')
     if not slug or any(c not in 'abcdefghijklmnopqrstuvwxyz0123456789-' for c in slug):raise ValueError('Missing or invalid site slug')
@@ -51,7 +51,7 @@ def main():
     print(json.dumps(report,ensure_ascii=False,indent=2))
     if path:=os.getenv('GITHUB_STEP_SUMMARY'):
         with open(path,'a') as f:
-            f.write('## 红利观察更新检查\n\n'+('正常' if not errors else '发现异常')+'\n\n')
+            f.write('## 红利指数观察更新检查\n\n'+('正常' if not errors else '发现异常')+'\n\n')
             f.write('网站最近刷新 '+health['checked']+'\n\n应至少更新到 '+expected+'\n\n')
             for err in errors:f.write('- '+err+'\n')
     for err in errors:print('::error::'+err)
@@ -60,5 +60,5 @@ def main():
 if __name__=='__main__':
     try:raise SystemExit(main())
     except Exception as err:
-        print('::error::红利观察巡检失败 '+type(err).__name__+': '+str(err)[:180])
+        print('::error::红利指数观察巡检失败 '+type(err).__name__+': '+str(err)[:180])
         raise SystemExit(1) from None

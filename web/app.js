@@ -132,7 +132,7 @@ function render(){
   $('spreadPeriod').textContent='股息率差的'+view.label+'分布'
   $('analysisScope').textContent=`${dateText(rows[0][0])} 至 ${dateText(last[0])} · ${rows.length}个交易日`+(view.historical?' · 历史回看':years!==0&&years<10?' · 建议结合近10年对照':' · 全页按此区间计算')
   $('reason').innerHTML=(view.type==='hold'?'更新记录':'查看判断依据')+icon('arrow')
-  document.title=names[code]+' · 红利观察'
+  document.title=names[code]+' · 红利指数观察'
   $('code').textContent=code
   $('historyLink').href=pageUrl('/','#history')
   $('back').href=pageUrl('/','#'+code)

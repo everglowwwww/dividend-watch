@@ -13,7 +13,7 @@ const out=path.resolve(__dirname,'../../output/候选/Showcase-v01')
   const video=page.locator('#movie')
   const src=async ext=>page.waitForFunction(ext=>{
    const v=document.querySelector('#movie')
-   return v.currentSrc.endsWith(ext) && !v.paused && v.currentTime>.3 && v.readyState>=2
+   return v.currentSrc && new URL(v.currentSrc).pathname.endsWith(ext) && !v.paused && v.currentTime>.3 && v.readyState>=2
   },ext)
   async function visible(name){
    // Check the final composited screenshot, excluding native controls, corners and edges.

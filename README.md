@@ -1,10 +1,10 @@
-# 红利观察 · Dividend Watch
+# 红利指数观察 · Dividend Watch
 
-每天打开一个固定网址，查看中证红利与红利低波的估值位置，理解当前分红相对国债的吸引力。
+每天更新中证红利和红利低波的估值，帮你对照历史，判断当前估值是高还是低。
 
-**[产品介绍与互动体验](https://everglowwwww.github.io/dividend-watch/)** · **[打开红利观察](https://rapid-kernel-5n7v.here.now/)** · [指标手册](https://rapid-kernel-5n7v.here.now/guide.html#standards) · [开发状态与验收](docs/STATUS.md) · [更新记录](docs/CHANGELOG.md) · [维护说明](docs/OPERATIONS.md)
+**[产品介绍与互动体验](https://everglowwwww.github.io/dividend-watch/)** · **[打开红利指数观察](https://rapid-kernel-5n7v.here.now/)** · [指标手册](https://rapid-kernel-5n7v.here.now/guide.html#standards) · [开发状态与验收](docs/STATUS.md) · [更新记录](docs/CHANGELOG.md) · [维护说明](docs/OPERATIONS.md)
 
-V1 功能已上线，进入日常运行观察。介绍页通过 GitHub Pages 发布，使用 2026 年 12 月 18 日的历史示例。手机和电脑都可以通过「打开红利观察」查看每日更新的看板。`dividend` 指股息、红利，`watch` 指持续观察。原仓库名 `dividend-watch-check` 用于验证阶段，现已更名为 `dividend-watch`。
+V1 功能已上线，进入日常运行观察。介绍页通过 GitHub Pages 发布，使用 2026 年 12 月 18 日的历史示例。手机和电脑都可以通过「打开红利指数观察」查看每日更新的看板。`dividend` 指股息、红利，`watch` 指持续观察。原仓库名 `dividend-watch-check` 用于验证阶段，现已更名为 `dividend-watch`。
 
 ![电脑端估值看板](assets/readme/dashboard.png)
 
@@ -20,7 +20,7 @@ V1 功能已上线，进入日常运行观察。介绍页通过 GitHub Pages 发
 <details>
 <summary>查看手机端</summary>
 
-<img src="assets/readme/mobile.png" alt="手机端红利观察" width="390">
+<img src="assets/readme/mobile.png" alt="手机端红利指数观察" width="390">
 
 </details>
 

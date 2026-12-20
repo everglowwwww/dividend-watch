@@ -2,7 +2,7 @@
   "name": "dividend-watch",
   "version": "1.0.0",
   "private": true,
-  "description": "红利观察的计算、归档、提醒与浏览器检查",
+  "description": "红利指数观察的计算、归档、提醒与浏览器检查",
   "scripts": {
     "test": "npm run test:logic && npm run test:alerts",
     "test:logic": "node tests/bands.cjs && node tests/ranges.cjs",

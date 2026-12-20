@@ -7,6 +7,7 @@ for(const file of ['watch/film.mp4','watch/poster.jpg','walkthrough.mp4','walkth
  fs.copyFileSync(kit+file,dest+file.split('/').pop())
 }
 fs.copyFileSync('web/mark.svg',dest+'mark.svg')
+execFileSync(process.env.FFMPEG||'ffmpeg',['-v','error','-y','-i',dest+'1.webp','-vf','scale=1200:750','-frames:v','1','-q:v','2',dest+'cover.jpg'])
 const dates='20261218',samples={}
 for(const code of ['H30269','000922']){
  const series=Object.keys(data[code]).sort().filter(t=>t<=dates).map(t=>[t,...data[code][t]])

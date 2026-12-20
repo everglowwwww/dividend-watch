@@ -120,11 +120,11 @@ module.exports=async function checkInteractions(browser,url,out){
  }
  await resize(1280,800)
  await click('.down')
- await page.waitForURL(u=>u.hash==='#try')
+ await page.waitForURL(u=>u.hash==='#explore')
  await page.goBack()
  await page.waitForURL(u=>u.hash==='#faq')
  await page.goForward()
- await page.waitForURL(u=>u.hash==='#try')
+ await page.waitForURL(u=>u.hash==='#explore')
  await click('.steps button:nth-child(6)')
  await page.keyboard.press('ArrowRight')
  assert(await page.locator('.steps button:first-child').evaluate(el=>el===document.activeElement && el.getAttribute('aria-pressed')==='true'))

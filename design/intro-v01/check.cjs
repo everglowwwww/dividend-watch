@@ -17,6 +17,8 @@ const errors=[]
  const text=s=>page.locator(s).first().textContent()
  const shot=name=>page.screenshot({path:path.join(out,name+'.png')})
  await page.goto(url)
+ assert.equal(await text('h1'),'红利指数观察')
+ assert.deepEqual(await page.locator('main section[id]').evaluateAll(nodes=>nodes.map(el=>el.id)),['overview','explore','try','film','faq'])
  await page.evaluate(()=>Promise.all(Array.from(document.images).filter(i=>i.src).map(i=>{i.loading="eager";return i.decode()})))
 
  for(const [width,height] of [[320,568],[781,380],[818,1195],[375,667],[390,844],[430,932],[768,1024],[800,980],[1024,768],[1280,720],[1440,900],[1920,1080]]){
@@ -36,6 +38,9 @@ const errors=[]
      await shot(name)
      await page.screenshot({path:path.join(out,name+'-full.png'),fullPage:true})
      await click('.actions .pill')
+     assert.equal(new URL(page.url()).hash,'#explore')
+     await shot(name+'-tour')
+     await page.locator('#try').evaluate(el=>el.scrollIntoView({behavior:'instant'}))
      await shot(name+'-try')
      await page.evaluate(()=>scrollTo(0,document.body.scrollHeight))
      await shot(name+'-end')
@@ -47,7 +52,7 @@ const errors=[]
  await page.setViewportSize({width:390,height:844})
  await page.evaluate(()=>scrollTo(0,0))
  await click('#menu')
- await click('#nav a')
+ await click('#nav a[href="#try"]')
  assert.equal(await page.getAttribute('#menu','aria-expanded'),'false')
  assert.equal(await text('#rank'),'50.43')
  for(const code of ['H30269','000922']){
@@ -86,7 +91,7 @@ const errors=[]
  for(let n=1;n<=6;n++) {
    await click('.steps button:nth-child('+n+')')
    await page.locator('#frame').evaluate(img=>img.decode())
-   assert(await page.evaluate(()=>document.querySelector('.steps [aria-pressed=true] span').getBoundingClientRect().bottom<document.querySelector('#film').getBoundingClientRect().top))
+   assert(await page.evaluate(()=>document.querySelector('.steps [aria-pressed=true] span').getBoundingClientRect().bottom<document.querySelector('#try').getBoundingClientRect().top))
  }
  await click('summary')
  assert(await page.isVisible('details p'))
