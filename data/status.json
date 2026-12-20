@@ -1,0 +1,42 @@
+{
+  "checked": "2026-12-20T15:13:39+08:00",
+  "run": "50595202012",
+  "trigger": "workflow_dispatch",
+  "sources": {
+    "bond": {
+      "count": 44,
+      "latest": "20261218"
+    },
+    "H30269-valuation": {
+      "count": 20,
+      "latest": "20261218"
+    },
+    "H30269-price": {
+      "count": 43,
+      "latest": "20261218"
+    },
+    "000922-valuation": {
+      "count": 20,
+      "latest": "20261218"
+    },
+    "000922-price": {
+      "count": 43,
+      "latest": "20261218"
+    }
+  },
+  "errors": [],
+  "ok": true,
+  "prior": {
+    "H30269": 0,
+    "000922": 0
+  },
+  "total": {
+    "H30269": 20,
+    "000922": 20
+  },
+  "last": {
+    "H30269": "20261218",
+    "000922": "20261218"
+  },
+  "sha256": "a2f54ed3b16f61f53848951f1878f286c9ca0fc6fcc9e19e81e7a9f1c33e9ecd"
+}
