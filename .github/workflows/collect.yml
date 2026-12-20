@@ -1,4 +1,4 @@
-name: Dividend data check
+name: Dividend daily update
 on:
   workflow_dispatch:
   schedule:
@@ -12,7 +12,7 @@ jobs:
   daily:
     if: github.ref == 'refs/heads/main'
     runs-on: ubuntu-latest
-    timeout-minutes: 6
+    timeout-minutes: 8
     steps:
       - uses: actions/checkout@v5
       - uses: actions/setup-python@v6
@@ -20,3 +20,15 @@ jobs:
           python-version: '3.12'
       - name: Fetch, validate and save
         run: bash scripts/check.sh
+      - name: Publish and verify fixed site
+        if: ${{ !cancelled() }}
+        env:
+          HERENOW_API_KEY: ${{ secrets.HERENOW_API_KEY }}
+          HERENOW_SITE_SLUG: ${{ vars.HERENOW_SITE_SLUG }}
+        run: |
+          if [ -z "$HERENOW_API_KEY" ] || [ -z "$HERENOW_SITE_SLUG" ]; then
+            echo 'Hosting account setup pending. Archive is saved.'
+            exit 0
+          fi
+          python scripts/build.py
+          python scripts/publish.py
