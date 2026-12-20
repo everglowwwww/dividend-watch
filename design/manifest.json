@@ -167,7 +167,7 @@
     },
     "design/intro-v01/README.md": {
       "bytes": 3893,
-      "sha256": "4f65374a82266ef17f6239bdea9f3ea2491e3d069b37815040e456cf63f3b48d"
+      "sha256": "d68d1d319273952d7ba70e913101e5644bf5c7523ca01aaa60b3c1cdc165f2ff"
     },
     "design/intro-v01/check.cjs": {
       "bytes": 7329,
@@ -591,7 +591,7 @@
     },
     "design/intro-v01/carousel-check.cjs": {
       "bytes": 2357,
-      "sha256": "757d0eea375991092a6f57dd24c79a3eba006414b15f382af56c28cd716c8ba8"
+      "sha256": "35aa2a19e8d1dfdf1603edb3181c09e1c8da6edcce67e356d0a98d26e420f7a6"
     }
   }
 }
