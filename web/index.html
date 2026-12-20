@@ -30,33 +30,37 @@
       <div id="indices" aria-label="切换指数"><button data-code="H30269">红利低波</button><button data-code="000922">中证红利</button></div>
       <div class="quote">
         <span id="code"></span><span class="tick"><span id="close"></span><span id="change"></span></span>
-        <button id="pointRanks" aria-haspopup="dialog"><span>十年<em>点位</em>分位</span><b id="pointRank"></b></button>
+        <button id="pointRanks" aria-haspopup="dialog"><span><span id="pointPeriod">近10年</span><em>点位</em>分位</span><b id="pointRank"></b></button>
       </div>
       <span class="treasury"><span>10年期国债</span> <b id="bond"></b></span>
       <button id="status"><i></i><span id="date"></span></button>
     </section>
+    <section class="analysis-controls" aria-label="全页分析区间">
+      <span class="analysis-label">分析区间</span>
+      <div id="ranges" aria-label="全页分析区间选择">
+        <button data-y="1">1年</button><button data-y="3">3年</button><button data-y="5">5年</button><button data-y="10">10年</button><button data-y="0">全部</button><button data-y="-1" data-icon="calendar">自定义</button>
+      </div>
+      <p id="analysisScope"></p>
+    </section>
     <div class="panel digest">
     <section class="decision">
       <div class="call" aria-live="polite">
-        <div class="eyebrow"><span>买入参考</span><span>近十年估值</span></div>
+        <div class="eyebrow"><span id="decisionLabel">买入参考</span><span id="valuationPeriod">近10年估值</span></div>
         <h1 id="verdict"></h1>
         <p id="summary"></p>
         <button id="reason"></button>
       </div>
       <figure id="spread">
-        <figcaption title="横轴为股息率差，柱高为交易日数">股息率差的十年分布 <span>单位为百分点</span></figcaption>
+        <figcaption title="横轴为股息率差，柱高为交易日数"><span id="spreadPeriod">股息率差的近10年分布</span> <span>单位为百分点</span></figcaption>
         <div id="histogram" role="img"></div>
       </figure>
     </section>
-    <section id="cards" aria-label="四项核心指标与十年分位"></section>
+    <section id="cards" aria-label="四项核心指标与所选区间分位"></section>
     <p class="entry-key">门槛与指标同单位，低估区间含严重低估。<a id="entryGuide" href="/guide.html#standards">查看标准</a></p>
     </div>
     <section class="panel trend" id="trend">
       <div class="panel-head">
         <h2>历史走势</h2>
-        <div id="ranges" aria-label="图表和表格区间">
-          <button data-y="1">1年</button><button data-y="3">3年</button><button data-y="5">5年</button><button data-y="10">10年</button><button data-y="0">全部</button><button data-y="-1" data-icon="calendar">自定义</button>
-        </div>
         <div id="mode"><button data-mode="value">指标值</button><button data-mode="rank">历史分位</button></div>
         <button id="expand" aria-label="放大图表" data-icon="expand"></button>
       </div>

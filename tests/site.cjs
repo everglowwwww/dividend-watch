@@ -4,10 +4,13 @@ const {chromium}=require(process.env.PLAYWRIGHT_MODULE||'playwright-core');
  const base=process.env.TEST_URL||'http://127.0.0.1:8794';
  const browser=await chromium.launch({channel:'chrome',headless:true});
  try{
-  for(const width of [320,390,1360]){
+  for(const width of (process.env.TEST_WIDTHS||'320,390,1360').split(',').map(Number)){
    const p=await browser.newPage({viewport:{width,height:900},isMobile:width<600,hasTouch:width<600});
    const errors=[];p.on('pageerror',e=>errors.push(e.message));
-   await p.goto(base,{timeout:30000});await p.waitForSelector('.card',{timeout:20000});
+   await p.goto(base,{timeout:30000});
+   try{await p.waitForSelector('.card',{timeout:20000})}catch(e){
+    throw new Error(`Dashboard did not load at ${width}px, URL ${p.url()}, errors ${errors.join(' / ')}, notice ${await p.locator('#notice').textContent()}`);
+   }
    assert.equal(await p.locator('.metric').count(),4);
    assert.equal(await p.locator('.entry-range').count(),4);
    assert.equal(await p.locator('.entry-distance').count(),4);

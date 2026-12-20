@@ -2,6 +2,7 @@
 const $=id=>document.getElementById(id)
 let dataset, view
 const code=new URLSearchParams(location.search).get('code')
+let range=stats.parseRange(location.search)
 if(code==='000922')$('which').value=code
 const fixed=(n,d=2)=>n.toFixed(d)
 const spread=n=>fixed(n,4)+' 个百分点'
@@ -13,11 +14,11 @@ const gradeNames=['严重低估','低估','合理','高估','严重高估']
 const thresholdNumber=x=>Number(x.toFixed(4)).toLocaleString('en-US',{minimumFractionDigits:2,maximumFractionDigits:4})
 function standards(name){
   const {rows,r,p}=view
-  $('thresholdPeriod').textContent=`${name} · ${dateLabel(rows[0][0])} 至 ${dateLabel(r[0])} · ${rows.length} 个有效交易日。切换上方指数可查看另一套范围。`
+  $('thresholdPeriod').textContent=`${name} · ${view.label} · ${dateLabel(rows[0][0])} 至 ${dateLabel(r[0])} · ${rows.length} 个有效交易日。切换上方指数可查看另一套范围。`
   $('valuationThresholds').innerHTML=[[5,'股息率差','个百分点'],[3,'股息率2','%'],[4,'盈利收益率差','个百分点'],[2,'市盈率2','倍']].map(([k,label,unit])=>{
     const segments=stats.bands(rows,k),current=stats.level(p[k])
     const range=({min,max})=>min===null?'x &lt; '+thresholdNumber(max):max===null?'x ≥ '+thresholdNumber(min):thresholdNumber(min)+' ≤ x &lt; '+thresholdNumber(max)
-    return `<div class="threshold-card" data-metric="${k}"><h4>${label}<span>${unit}</span></h4><p>当前 <b>${thresholdNumber(r[k])}${unit}</b> · <span class="badge l${current}">${gradeNames[current]}</span><br><span class="hint">十年估值分位 ${fixed(p[k])}%</span></p><table class="study"><thead><tr><th scope="col">估值分档</th><th scope="col">指标范围</th></tr></thead><tbody>${gradeNames.map((text,i)=>`<tr class="${i===current?'current-band':''}"><th scope="row">${text}${i===current?' · 当前':''}</th><td>${segments.filter(s=>s.level===i).map(range).join(' 或 ')||'并列值跨档，无对应区间'}</td></tr>`).join('')}</tbody></table></div>`
+    return `<div class="threshold-card" data-metric="${k}"><h4>${label}<span>${unit}</span></h4><p>期末 <b>${thresholdNumber(r[k])}${unit}</b> · <span class="badge l${current}">${gradeNames[current]}</span><br><span class="hint">${view.label}估值分位 ${fixed(p[k])}%</span></p><table class="study"><thead><tr><th scope="col">估值分档</th><th scope="col">指标范围</th></tr></thead><tbody>${gradeNames.map((text,i)=>`<tr class="${i===current?'current-band':''}"><th scope="row">${text}${i===current?' · 当前':''}</th><td>${segments.filter(s=>s.level===i).map(range).join(' 或 ')||'并列值跨档，无对应区间'}</td></tr>`).join('')}</tbody></table></div>`
   }).join('')
   const count=rows.filter(row=>row[5]<=r[5]).length
   $('whyGrade').textContent=`以${name}的股息率差为例，${rows.length} 个交易日中，有 ${count} 天的利差不高于当前 ${thresholdNumber(r[5])} 个百分点。估值分位为 100% − ${count} ÷ ${rows.length} × 100% ≈ ${fixed(p[5])}%，落入“${gradeNames[stats.level(p[5])]}”档。这就是首页标签的计算依据。`
@@ -65,24 +66,28 @@ function simulate(){
 }
 function show(){
   const c=$('which').value
-  $('return').href=$('back').href=document.querySelector('.return-link').href='/#'+c
-  $('historyLink').href='/?code='+c+'#history'
+  if(dataset&&!stats.windowOf(dataset.series[c],range.years,range.start,range.end).length)range={years:10}
+  const query=new URLSearchParams(stats.rangeQuery(range));query.set('code',c)
+  $('return').href=$('back').href=document.querySelector('.return-link').href='/?'+query+'#'+c
+  $('historyLink').href='/?'+query+'#history'
   $('btCode').value=c
   backtest()
   if(!dataset)return
-  view=decisions.assess(dataset,c)
+  view=decisions.assess(dataset,c,false,Date.now(),range)
+  if(!view){range={years:10};view=decisions.assess(dataset,c)}
   const {r,pointText,title,summary}=view
   const d=r[0]
   $('asof').textContent=`${d.slice(0,4)}-${d.slice(4,6)}-${d.slice(6)} 收盘`
+  $('guideRange').textContent=`${view.label} · ${dateLabel(view.rows[0][0])} 至 ${dateLabel(r[0])} · ${view.rows.length}个交易日`+(view.historical?' · 历史回看':'')
   const name=$('which').selectedOptions[0].text
   standards(name)
   document.querySelectorAll('[data-num]').forEach(el=>{
     const k=+el.dataset.num
     el.textContent=fixed(r[k])+([7,3].includes(k)?'%':' 倍')
   })
-  $('livePrice').textContent=`${name}收于 ${fixed(r[1])} 点。${pointText} 股息率2的十年估值分位为 ${fixed(view.p[3])}%，股息率差的估值分位为 ${fixed(view.p[5])}%。`
+  $('livePrice').textContent=`${name}在区间末日收于 ${fixed(r[1])} 点。${pointText} 股息率2的${view.label}估值分位为 ${fixed(view.p[3])}%，股息率差的估值分位为 ${fixed(view.p[5])}%。`
   $('priceCompare').innerHTML=grid(['点位分位','红利低波','中证红利'],[1,3,5,10,0].map(y=>[y?'近 '+y+' 年':'全部',...['H30269','000922'].map(key=>
-    fixed(stats.distribution(stats.windowOf(dataset.series[key],y),1).current)+'%')]))
+    {const available=dataset.series[key].filter(row=>row[0]<=r[0]);return available.length?fixed(stats.distribution(stats.windowOf(available,y),1).current)+'%':'—'})]))
   $('liveDiv').textContent=`按${name}的股息率2估算，每 1 万元持仓对应的历史年度现金股息约 ${Math.round(r[3]*100)} 元。按整体法估算则是 ${Math.round(r[7]*100)} 元。`
   $('liveDS').textContent=`${fixed(r[3])}% − ${fixed(r[8],4)}% = ${spread(r[5])}`
   $('liveES').textContent=`(100 ÷ ${fixed(r[2])})% − ${fixed(r[8],4)}% ≈ ${spread(r[4])}`
@@ -95,7 +100,8 @@ function show(){
 $('shift').oninput=simulate
 $('reset').onclick=()=>{$('shift').value=0;simulate()}
 $('which').onchange=()=>{
-  history.replaceState(null,'','?code='+$('which').value+location.hash)
+  const query=new URLSearchParams(stats.rangeQuery(range));query.set('code',$('which').value)
+  history.replaceState(null,'','?'+query+location.hash)
   show()
 }
 const topics=[...document.querySelectorAll('.toc a')]

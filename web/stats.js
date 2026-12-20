@@ -54,6 +54,20 @@ const stats = (() => {
       active:level(distribution(rows,k).rank(value))<2,
       distance:Math.max(0,reverse?threshold-value:value-threshold)}
   }
-  return {windowOf,distribution,level,bands,lowEntry}
+  const rangeLabel=({years=10}={})=>years===-1?'自定义区间':years===0?'全部历史':`近${years}年`
+  function parseRange(search){
+    const q=new URLSearchParams(search), years=Number(q.get('range')??10)
+    const start=q.get('start')||'',end=q.get('end')||''
+    if(![-1,0,1,3,5,10].includes(years))return {years:10,start:'',end:''}
+    if(years===-1&&(!/^\d{8}$/.test(start)||!/^\d{8}$/.test(end)||start>end))return {years:10,start:'',end:''}
+    return {years,start:years===-1?start:'',end:years===-1?end:''}
+  }
+  function rangeQuery({years=10,start='',end=''}={}){
+    const q=new URLSearchParams()
+    if(years!==10)q.set('range',years)
+    if(years===-1){q.set('start',start);q.set('end',end)}
+    return q.toString()
+  }
+  return {windowOf,distribution,level,bands,lowEntry,rangeLabel,parseRange,rangeQuery}
 })()
 if(typeof module!=='undefined') module.exports=stats

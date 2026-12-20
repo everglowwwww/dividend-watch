@@ -36,23 +36,30 @@ function entryNote(k,value){
   const distanceUnit=k===2?'倍':'个百分点'
   const state=entry.active?(view.p[k]<10?'已在严重低估区':'已在低估区'):
     entry.distance===0?'当前在边界，需低于门槛':`距门槛 ${entry.direction} ${compact(entry.distance)}${distanceUnit}`
-  return `<div class="entry-note" title="门槛 ${compact(entry.threshold)}${units[k]}。按本指数近十年计算，低估区间包含严重低估，对应估值分位低于30%。距离为指标值与门槛的差，不是指数需要涨跌的幅度。市盈率必须低于门槛才进入低估区。"><span class="entry-range">低估区间 ${range}</span><span class="entry-distance ${entry.active?'entered':''}">${state}</span></div>`
+  return `<div class="entry-note" title="门槛 ${compact(entry.threshold)}${units[k]}。按本指数${view.label}计算，低估区间包含严重低估，对应估值分位低于30%。距离为指标值与门槛的差，不是指数需要涨跌的幅度。市盈率必须低于门槛才进入低估区。"><span class="entry-range">低估区间 ${range}</span><span class="entry-distance ${entry.active?'entered':''}">${state}</span></div>`
 }
 const setActive=(el,check)=>el.querySelectorAll('button').forEach(b=>{
   const flag=check(b)
   b.classList.toggle('active',flag)
   b.setAttribute('aria-pressed',flag)
 })
-let code=(location.hash.slice(1)==='000922'||(location.hash==='#history'&&new URLSearchParams(location.search).get('code')==='000922'))?'000922':'H30269'
-let dataset,rows,dist,chart,years=10,start='',end='',rank=false,lines=[5],tab='compare',q=70
+let code=(location.hash.slice(1)==='000922'||new URLSearchParams(location.search).get('code')==='000922')?'000922':'H30269'
+let {years,start,end}=stats.parseRange(location.search)
+let dataset,rows,dist,chart,rank=false,lines=[5],tab='compare',q=70
 let offline=false, view,initial=true
+const rangeOptions=()=>({years,start,end})
+function pageUrl(path='/',hash=''){
+  const query=new URLSearchParams(stats.rangeQuery(rangeOptions()))
+  query.set('code',code)
+  return path+'?'+query.toString()+hash
+}
 const signed=v=>(v>0?'+':'')+fmt(v)
 function selectLines(){
   return keys.filter(k=>lines.includes(k)&&(!rank||dist[k]))
 }
 function navigate(target){
   if(document.body.classList.contains('full'))$('expand').click()
-  history.replaceState(null,'',target==='history'?'/?code='+code+'#history':'/#'+code)
+  history.replaceState(null,'',pageUrl('/',target==='history'?'#history':'#'+code))
   if(target==='history')$('history').scrollIntoView({block:'start'})
   else window.scrollTo(0,0)
   syncNavigation()
@@ -95,7 +102,7 @@ function spreadDistribution({rows,r,d,type}){
   const mark=percentage(current)
   const pos=Math.min(88,Math.max(12,mark))
   const hist=$('histogram')
-  hist.setAttribute('aria-label',`近十年股息率差分布，每根柱子表示该范围内的交易日数量。当前 ${fmt(current)} 个百分点，中位数 ${fmt(med)} 个百分点。`)
+  hist.setAttribute('aria-label',`${view.label}股息率差分布，每根柱子表示该范围内的交易日数量。期末 ${fmt(current)} 个百分点，中位数 ${fmt(med)} 个百分点。`)
   hist.innerHTML=`<div class="bars">${bars}</div>
     <div class="guide-line" style="left:${mark}%"></div><strong style="left:${pos}%">当前 ${fmt(current)}</strong>
     <div class="ticks"><span>${lo}</span><span>${lo+span*.25}</span><span>${lo+span*.5}</span><span>${lo+span*.75}</span><span>${lo+span}</span></div>`
@@ -104,33 +111,42 @@ function spreadDistribution({rows,r,d,type}){
 function render(){
   const all=dataset.series[code]
   rows=stats.windowOf(all,years,start,end)
-  view=decisions.assess(dataset,code,offline)
-  const last=view.r,prev=all.at(-2)
+  if(!rows.length){years=10;start=end='';rows=stats.windowOf(all,10)}
+  view=decisions.assess(dataset,code,offline,Date.now(),rangeOptions())
+  const last=view.r,prev=all[all.findIndex(r=>r[0]===last[0])-1]
+  history.replaceState(null,'',pageUrl('/',location.hash==='#history'?'#history':'#'+code))
   const change=prev?(last[1]/prev[1]-1)*100:null
   const notes=[]
   if(view.type==='hold') notes.push(offline?'连接中断，正在显示上次保存的数据':'数据待核实，点击收盘日期查看更新记录')
-  if(rows.length<60) notes.push('图表区间不足 60 个交易日，分位参考有限')
+  if(view.smallSample) notes.push('所选区间不足60个交易日，样本较少，分位和判断仅供观察')
+  if(view.historical) notes.push('历史回看，以下为所选区间末日的数据与判断，不是当前买入建议')
+  if(view.historical&&offline) notes.push('连接中断，历史回看使用上次缓存')
   $('notice').textContent=notes.join(' · ')
   $('notice').hidden=!notes.length
   $('status').classList.toggle('old',view.type==='hold')
   $('verdict').textContent=view.title
   $('summary').textContent=view.summary
-  $('help').href='/guide.html?code='+code
+  $('help').href=pageUrl('/guide.html')
+  $('decisionLabel').textContent=view.historical?'区间末日参考':'买入参考'
+  $('valuationPeriod').textContent=view.label+'估值'
+  $('spreadPeriod').textContent='股息率差的'+view.label+'分布'
+  $('analysisScope').textContent=`${dateText(rows[0][0])} 至 ${dateText(last[0])} · ${rows.length}个交易日`+(view.historical?' · 历史回看':years!==0&&years<10?' · 建议结合近10年对照':' · 全页按此区间计算')
   $('reason').innerHTML=(view.type==='hold'?'更新记录':'查看判断依据')+icon('arrow')
   document.title=names[code]+' · 红利观察'
   $('code').textContent=code
-  $('historyLink').href='/?code='+code+'#history'
-  $('back').href='/#'+code
+  $('historyLink').href=pageUrl('/','#history')
+  $('back').href=pageUrl('/','#'+code)
   $('close').textContent=number(last[1])+' 点'
   $('pointRank').textContent=percent(view.p[1])
-  $('pointRanks').setAttribute('aria-label',`${names[code]}十年点位分位 ${percent(view.p[1])}，查看两个指数的点位分位`)
+  $('pointPeriod').textContent=view.label
+  $('pointRanks').setAttribute('aria-label',`${names[code]}${view.label}点位分位 ${percent(view.p[1])}，查看两个指数的点位分位`)
   $('change').textContent=prev?signed(change)+'%':''
   $('change').className=change>0?'up':'down'
   $('date').textContent=dateText(last[0])+' 收盘'
   $('bond').textContent=val(8,last[8])
   spreadDistribution(view)
   $('csi').href='https://www.csindex.com.cn/zh-CN/indices/index-detail/'+code
-  $('entryGuide').href='/guide.html?code='+code+'#standards'
+  $('entryGuide').href=pageUrl('/guide.html','#standards')
   setActive($('indices'),b=>b.dataset.code===code)
   setActive($('ranges'),b=>+b.dataset.y===years)
   dist={}
@@ -138,11 +154,11 @@ function render(){
   $('cards').innerHTML=core.map(k=>{
     const p=view.p[k]
     return `<div class="metric" style="--color:${colors[k]}">
-      <div class="metric-label"><a href="/guide.html?code=${code}#m${k}" title="了解${labels[k]}">${labels[k]}${icon('info')}</a><a href="/guide.html?code=${code}#standards" title="查看${labels[k]}的估值分档标准">${badge(p)}</a></div>
+      <div class="metric-label"><a href="${pageUrl('/guide.html','#m'+k)}" title="了解${labels[k]}">${labels[k]}${icon('info')}</a><a href="${pageUrl('/guide.html','#standards')}" title="查看${labels[k]}的估值分档标准">${badge(p)}</a></div>
       <button class="card" data-key="${k}" aria-label="查看${labels[k]}走势" title="查看${labels[k]}历史走势">
         <span class="reading-value">${fmt(last[k])}<small>${units[k]}</small></span>
         <span class="trace" title="最近 60 个交易日">${spark(k)}</span>
-        <span class="position">十年分位 <b>${fmt(p)}%</b></span>
+        <span class="position">${view.label}分位 <b>${fmt(p)}%</b></span>
       </button>
       ${entryNote(k,last[k])}
     </div>`
@@ -258,22 +274,23 @@ $('pointRanks').insertAdjacentHTML('beforeend',icon('arrow'))
 $('pointRanks').onclick=()=>{
   const codes=Object.keys(names)
   const headings=codes.map(c=>{
-    const r=dataset.series[c].at(-1)
-    return `<th scope="col">${names[c]}<small>${dateText(r[0])}</small></th>`
+    const r=dataset.series[c].filter(r=>r[0]<=view.r[0]).at(-1)
+    return `<th scope="col">${names[c]}<small>${r?dateText(r[0]):'无数据'}</small></th>`
   }).join('')
-  const periods=[1,3,5,10,0].map(y=>{
+  const periods=[1,3,5,10,0,...(years===-1?[-1]:[])].map(y=>{
     const cells=codes.map(c=>{
-      const sample=stats.windowOf(dataset.series[c],y)
-      return `<td>${percent(stats.distribution(sample,1).current)}</td>`
+      const available=dataset.series[c].filter(r=>r[0]<=view.r[0])
+      const sample=available.length?stats.windowOf(available,y,y===-1?start:'',y===-1?end:''):[]
+      return `<td>${sample.length?percent(stats.distribution(sample,1).current):'—'}</td>`
     }).join('')
-    return `<tr${y===10?' class="decade"':''}><th scope="row">${y?'近 '+y+' 年':'全部'}</th>${cells}</tr>`
+    return `<tr${y===years?' class="selected-period"':''}><th scope="row">${stats.rangeLabel({years:y})}</th>${cells}</tr>`
   }).join('')
   const lower=view.rows.filter(r=>r[1]<view.r[1]).length
   modal('指数点位分位',`<table class="points"><thead><tr><th>区间</th>${headings}</tr></thead>
     <tbody>${periods}</tbody></table>
-    <p>近十年共 ${view.rows.length.toLocaleString('en-US')} 个交易日，其中 ${lower.toLocaleString('en-US')} 天的收盘点位低于${names[code]}最新的 ${number(view.r[1])} 点，所以点位分位是 <strong>${percent(view.p[1])}</strong>。</p>
+    <p>${view.label}共 ${view.rows.length.toLocaleString('en-US')} 个交易日，其中 ${lower.toLocaleString('en-US')} 天的收盘点位低于${names[code]}区间末日的 ${number(view.r[1])} 点，所以点位分位是 <strong>${percent(view.p[1])}</strong>。</p>
     <p>点位高，估值也可能便宜。如果企业盈利涨得比点位快，市盈率反而会下降。点位分位不参与买入判断。</p>
-    <p class="hint">每个指数只和自己的历史收盘点位比较。「全部」使用各自的完整存档。<a href="/guide.html?code=${code}#price">了解计算方法</a></p>`)
+    <p class="hint">各区间均截至 ${dateText(view.r[0])}，不使用此日以后的数据。每个指数只和自己的历史收盘点位比较。<a href="${pageUrl('/guide.html','#price')}">了解计算方法</a></p>`)
 }
 function custom(){
   const all=dataset.series[code]
@@ -295,6 +312,7 @@ function custom(){
 function sources(){
   const [v,c,b]=dataset.dates[code].map(dateText)
   modal('更新记录',`<p>最近检查　${dataset.checked.slice(0,16).replace('T',' ')}（北京时间）</p>
+  <p>当前分析　${view.label} · ${dateText(view.rows[0][0])} 至 ${dateText(view.r[0])}${view.historical?'（历史回看）':''}</p>
   <p>${names[code]} · 最新完整交易日　${dateText(dataset.series[code].at(-1)[0])}</p>
   <p>中证估值　${v}<br>中证收盘　${c}<br>中债国债　${b}</p>
   <p>${dataset.errors.length?'本次采集失败　'+dataset.errors.join('、'):'上次采集已完成'}。${dataset.gaps[code]?'发现缺口，请检查采集日志。':''}</p>
@@ -306,24 +324,25 @@ $('reason').onclick=()=>{
   if(view.type==='hold')return sources()
   const {p,r,rows:history,d,pointText,shockTitle,shockSpread}=view
   const band=k=>grades[stats.level(p[k])]
-  const cues=core.map(k=>`<div class="fact"><a href="/guide.html?code=${code}#m${k}">${labels[k]}</a><b>${val(k,r[k])}</b><span>${fmt(p[k])}%</span>${badge(p[k])}</div>`).join('')
-  const distance=r[3]-d[3].at(30)
-  const spreadThreshold=d[5].at(30)
+  const cues=core.map(k=>`<div class="fact"><a href="${pageUrl('/guide.html','#m'+k)}">${labels[k]}</a><b>${val(k,r[k])}</b><span>${fmt(p[k])}%</span>${badge(p[k])}</div>`).join('')
+  const dividendThreshold=stats.lowEntry(history,3,r[3]).threshold
+  const distance=r[3]-dividendThreshold
+  const spreadThreshold=stats.lowEntry(history,5,r[5]).threshold
   modal(names[code]+' · '+view.title,`<div class="reason">
     <p class="hint">${dateText(history[0][0])} 至 ${dateText(r[0])}　共 ${history.length} 个交易日</p>
     <h3>点位高，买入就贵吗？</h3>
     <p>${pointText} 按当前价格，市盈率2为 ${fmt(r[2])} 倍，属于${band(2)}区间。</p>
     <h3>这次判断看了什么？</h3>
     <p>${view.summary}</p>
-    <div class="facts"><div class="fact hint"><span>指标</span><span>当前值</span><span>十年分位</span><span>估值</span></div>${cues}</div>
-    <p>股息率2为 ${fmt(r[3])}%，减去国债收益率 ${fmt(r[8],4)}%，利差为 ${fmt(r[5],4)} 个百分点。十年估值 30% 分位对应的利差约为 ${fmt(spreadThreshold)} 个百分点。</p>
-    <p>单看股息率2，进入低估区的参考值约为 ${fmt(d[3].at(30))}%，当前${Math.abs(distance)<.005?'接近这条线':(distance<0?'低于':'高于')+'这条线 '+fmt(Math.abs(distance))+' 个百分点'}。</p>
-    <figure class="distribution-detail">${$('spread').innerHTML.replace('id="histogram"','id="smallHistogram"')}</figure>
+    <div class="facts"><div class="fact hint"><span>指标</span><span>期末值</span><span>区间分位</span><span>估值</span></div>${cues}</div>
+    <p>股息率2为 ${fmt(r[3])}%，减去国债收益率 ${fmt(r[8],4)}%，利差为 ${fmt(r[5],4)} 个百分点。按${view.label}样本计算，利差达到 ${compact(spreadThreshold)} 个百分点进入低估区间（含严重低估）。</p>
+    <p>单看股息率2，进入低估区的门槛为 ${compact(dividendThreshold)}%，期末值${Math.abs(distance)<.00005?'等于门槛':(distance<0?'低于':'高于')+'门槛 '+compact(Math.abs(distance))+' 个百分点'}。</p>
+    <figure class="distribution-detail">${$('spread').innerHTML.replace('id="histogram"','id="smallHistogram"').replace('id="spreadPeriod"','')}</figure>
     <div class="scenario"><b>如果国债收益率上升 0.5 个百分点</b>
       <p>假设点位、盈利、分红和历史分布不变，两项利差都会收窄。股息率差降至 ${fmt(shockSpread)} 个百分点，判断${shockTitle===view.title?'仍为':'变为'}「${shockTitle}」。这只是情景测算。</p>
     </div>
-    <p class="hint">优先顺序参考葫芦军师的文章。买入条件由本看板制定，未考虑个人仓位、期限和现金需求。<a href="/guide.html?code=${code}#backtest">查看历史回测与定投对照</a></p>
-    <a class="more" href="/guide.html?code=${code}#rules">查看完整判断规则 ${icon('arrow')}</a>
+    <p class="hint">优先顺序参考葫芦军师的文章。买入条件由本看板制定，未考虑个人仓位、期限和现金需求。<a href="${pageUrl('/guide.html','#backtest')}">查看历史回测与定投对照</a></p>
+    <a class="more" href="${pageUrl('/guide.html','#rules')}">查看完整判断规则 ${icon('arrow')}</a>
   </div>`)
 }
 $('dismiss').onclick=()=>$('dialog').close()
@@ -352,7 +371,7 @@ $('indices').onclick=e=>{
   const b=e.target.closest('button')
   if(!b||b.dataset.code===code||!dataset)return
   code=b.dataset.code
-  history.replaceState(null,'','/#'+code)
+  history.replaceState(null,'',pageUrl('/','#'+code))
   if(years===-1&&!stats.windowOf(dataset.series[code],years,start,end).length){
     years=10;start=end=''
   }
@@ -400,7 +419,7 @@ async function refresh(){
     const r=await fetch('/snapshot.json?t='+Date.now(),{cache:'no-store',signal:AbortSignal.timeout(20000)})
     if(!r.ok)throw Error()
     const snap=await r.json()
-    if(!offline&&dataset?.checked===snap.checked&&view?.type===decisions.assess(snap,code).type)return
+    if(!offline&&dataset?.checked===snap.checked&&view?.type===decisions.assess(snap,code,false,Date.now(),rangeOptions())?.type)return
     dataset=snap
     offline=false
     try{localStorage.setItem('dividend-data',JSON.stringify(dataset))}catch{}

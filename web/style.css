@@ -466,3 +466,16 @@ input{width:100%;min-width:0;padding:10px 12px;border:1px solid #414143;backgrou
  #lines button{min-height:32px}
 }
 @media(max-width:350px){.metric:has(.l0,.l4) a{font-size:11px}}
+
+.analysis-controls{display:flex;align-items:center;flex-wrap:wrap;gap:7px 14px;margin:0 0 16px;color:#b6b6bd;font-size:13px}
+.analysis-label{white-space:nowrap}
+.analysis-controls #ranges{margin-left:0;width:auto;order:0}
+.analysis-controls #analysisScope{flex-basis:100%;margin:0;color:#929299;font-size:12px;line-height:1.6}
+.trend .panel-head #mode{margin-left:auto}
+.points .selected-period>*{color:#ff9b4b;font-weight:600}
+@media(max-width:600px){
+ .analysis-controls{gap:6px 8px;font-size:12px;margin-bottom:13px}
+ .analysis-controls #ranges{flex:1;justify-content:space-between;min-width:0}
+ .analysis-controls #ranges button{padding:5px 6px;white-space:nowrap}
+ .analysis-controls #analysisScope{font-size:11px}
+}
