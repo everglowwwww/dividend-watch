@@ -1,0 +1,593 @@
+{
+  "description": "Approved production sources, fixed inputs and delivered assets. build and output are regenerable and excluded.",
+  "files": {
+    "design/README.md": {
+      "bytes": 4092,
+      "sha256": "fe0735b26a629a12b96c9deb90e7d11da79499f9763206fc979a82e07fa4a924"
+    },
+    "design/film-v01/.gitignore": {
+      "bytes": 7,
+      "sha256": "181314065df2f2fdaf920b1a8b5311daa216a2d6489a06ada5b49cc514d89417"
+    },
+    "design/film-v01/README.md": {
+      "bytes": 3461,
+      "sha256": "6d9ccbbd5b27c12b4197bb02283c65cb3684b7298bfec3b9360560c04611eefd"
+    },
+    "design/film-v01/atlas.cjs": {
+      "bytes": 3974,
+      "sha256": "4c86abf505299392464ea7e1b591bb4ac8ab4786c9aeb7a442d61b51accdb7f7"
+    },
+    "design/film-v01/check.cjs": {
+      "bytes": 2056,
+      "sha256": "ce58004f913b60dc6c6c12495643cc52ef4b2fe73d8b114b590600563fd9ae33"
+    },
+    "design/film-v01/desktop.png": {
+      "bytes": 402467,
+      "sha256": "ebf0e92080d9ca0ffa7d9121c230116ab4815de59c54fc4ee55b898b16b13137"
+    },
+    "design/film-v01/detail.png": {
+      "bytes": 578554,
+      "sha256": "6286ad461c88ec8b9dd8be29f0d83ce81a15bd1afd3a16424ac47b1ebe3bc629"
+    },
+    "design/film-v01/export.swift": {
+      "bytes": 2320,
+      "sha256": "dd0a24a98be0e7f0e17d277d8057ba984436dcab16366cc96b4546f9cbae2ba5"
+    },
+    "design/film-v01/finish.sh": {
+      "bytes": 813,
+      "sha256": "093f1e938acf3afdfb86b0a7a1c2d00bc6f4c262e447febe884c16ee542b6c85"
+    },
+    "design/film-v01/layers.cjs": {
+      "bytes": 2031,
+      "sha256": "b4940b64212df592ca5062aa31f5deda6c4e93e825e2f20064a2682bd486982d"
+    },
+    "design/film-v01/picture.sh": {
+      "bytes": 404,
+      "sha256": "1231cf49f23d5d132f5a22af210f20a810027567fa505242a1bff4a2e1b667c1"
+    },
+    "design/film-v01/plate.py": {
+      "bytes": 841,
+      "sha256": "f19b09834b8b4f165ad5be287c01c08c2f85484cd630ae0ef52b48e8f32fb9d2"
+    },
+    "design/film-v01/reel.metal": {
+      "bytes": 15202,
+      "sha256": "09232c067ce2d8ec54154be04067953804bdb9b56a09f0fbc6691f9594211b79"
+    },
+    "design/film-v01/review.html": {
+      "bytes": 2435,
+      "sha256": "4ae99d0a3d75f57a5d0e00be03d4c1a19f9283ee4a10382598690ef49f10904a"
+    },
+    "design/film-v01/samples.sh": {
+      "bytes": 446,
+      "sha256": "591ff35ee3f1afac98a4d261f1f1757aba05a2685d9aac5d0468625419863d6c"
+    },
+    "design/film-v01/score.py": {
+      "bytes": 6807,
+      "sha256": "ed09c1cfcda1be5ade69398772e011d0a60087e2005761f7ebc38fa20d356afe"
+    },
+    "design/inputs/dashboard/LICENSE": {
+      "bytes": 11990,
+      "sha256": "634293835b43a6dd2094fa39182a3d9a6b9ca43b7fdb9ac354e8037af2a3093a"
+    },
+    "design/inputs/dashboard/NOTICE": {
+      "bytes": 168,
+      "sha256": "fa99ac3af859d0e13166906dc53a73ad34a08898da7e8ae83407275496e9e30c"
+    },
+    "design/inputs/dashboard/app.js": {
+      "bytes": 27000,
+      "sha256": "58a94dd2d04de89ce0cd069d33f457f4646574387af35c4fe6852f4bd4f09c1c"
+    },
+    "design/inputs/dashboard/decision.js": {
+      "bytes": 4230,
+      "sha256": "5b3d6cdd310f607cddb72b3bd5263dc83ca2bd6d10336507168859ae463db7ff"
+    },
+    "design/inputs/dashboard/echarts.min.js": {
+      "bytes": 1034102,
+      "sha256": "bf4a223524e40b77c304bec67e1222cf551f14880cf42c69dc046558e11c07b1"
+    },
+    "design/inputs/dashboard/guide.html": {
+      "bytes": 29764,
+      "sha256": "f4e000f7be3fcf3b83f4024eaaef98fd7375ecd6f0ab45ffac45fd53c439be99"
+    },
+    "design/inputs/dashboard/guide.js": {
+      "bytes": 9779,
+      "sha256": "20afd9d366516719e5898f2d6d805fc214ec1500a75bac056301236f837a738d"
+    },
+    "design/inputs/dashboard/health.json": {
+      "bytes": 171,
+      "sha256": "d5eac37f2564b09952d2987c080fb676d6195b129ec46321c43e91cc4177186d"
+    },
+    "design/inputs/dashboard/index.html": {
+      "bytes": 5491,
+      "sha256": "a553c487df4dad7d58829f56986cb65a511787230ac5dd204451fbecd55ff25d"
+    },
+    "design/inputs/dashboard/mark.svg": {
+      "bytes": 330,
+      "sha256": "f0ffe59051d172889b1b5b6f14b82fc031c3724429154de14cb708a01abbf04a"
+    },
+    "design/inputs/dashboard/robots.txt": {
+      "bytes": 26,
+      "sha256": "331ea9090db0c9f6f597bd9840fd5b171830f6e0b3ba1cb24dfa91f0c95aedc1"
+    },
+    "design/inputs/dashboard/snapshot.json": {
+      "bytes": 429771,
+      "sha256": "77ba4dfa77679e02b93651170c7227720511e610c44ddc6bfa5d38a9334d94af"
+    },
+    "design/inputs/dashboard/stats.js": {
+      "bytes": 3132,
+      "sha256": "eefd8a9c1a94187532364f239839cf347ff6faa0136d078d27294cbbccc18251"
+    },
+    "design/inputs/dashboard/style.css": {
+      "bytes": 25807,
+      "sha256": "5d80c047e19f6f2d64d04aac82895435e4219a1f29c244dde396bed937e68014"
+    },
+    "design/inputs/film/foley.wav": {
+      "bytes": 3840044,
+      "sha256": "c33253b6ce1b542e0da0495fe623757d0666e31dbc8d21ed3f1b4cb05b20b4d6"
+    },
+    "design/inputs/film/metal.png": {
+      "bytes": 8396350,
+      "sha256": "0a0d1e3d3edd8c95f23e9a56bf05e72d48373f64546c8c6fa92e83f4a836af37"
+    },
+    "design/inputs/film/mix.wav": {
+      "bytes": 3840044,
+      "sha256": "98766a58f00003210e8fb90591a25167f69c466253eed7e8b35399fdc69c326c"
+    },
+    "design/inputs/film/music.wav": {
+      "bytes": 3840044,
+      "sha256": "02a54711656e788cd3827e8e62977578285de308e9da439501176666aa259cde"
+    },
+    "design/inputs/film/sprout.png": {
+      "bytes": 2664046,
+      "sha256": "eb34bf332ca787e932973824417cd23f10e77e5d656872807ad1723ca91becbe"
+    },
+    "design/inputs/film/verb.wav": {
+      "bytes": 3840044,
+      "sha256": "8d71eb566e27fcfa2ac808c886e3d3ec5d76a14f978736abf5aac8723676f7fd"
+    },
+    "design/inputs/gallery/facts.json": {
+      "bytes": 247,
+      "sha256": "44d40114259dd66bd2efd707ac1f8b3706a57ee2701a63879581f7771eed5d8b"
+    },
+    "design/inputs/gallery/plot.png": {
+      "bytes": 99881,
+      "sha256": "412738fa23f6d08e1e2d6da6da11881171e8c203d88f5c5f56f958d4ac5616e0"
+    },
+    "design/inputs/gallery/screen.png": {
+      "bytes": 297174,
+      "sha256": "50c134ae67a17c038436328962066fdf4fe5cd4c00970de5850d11784b67be06"
+    },
+    "design/inputs/gallery/stack.png": {
+      "bytes": 2950389,
+      "sha256": "6775a2307a72bcc4bf3eba1d14cffe47f68a13fb7df9d5880f86d71ad988ab4f"
+    },
+    "design/inputs/record/mob.png": {
+      "bytes": 1394239,
+      "sha256": "1a483d78069825d618ca9bd0cfdc93f44fea20f620bd80d541d18c5ea0f696b1"
+    },
+    "design/intro-v01/README.md": {
+      "bytes": 3347,
+      "sha256": "33a5178e17784267ce57458b2943c975cff98565e4f27e677897f61a257d2f23"
+    },
+    "design/intro-v01/check.cjs": {
+      "bytes": 7242,
+      "sha256": "23fa499d6e5ba8b4c38a01bb2b8beb5c2d6fe698bdf878ce94be3ae916319bfd"
+    },
+    "design/intro-v01/interactions.cjs": {
+      "bytes": 7412,
+      "sha256": "955730460c92a83e9cc19794e936cc1b8cc4f8d44b6caa1226aab32336974739"
+    },
+    "design/intro-v01/prepare.cjs": {
+      "bytes": 3044,
+      "sha256": "0e0e05c6c371f0ed66109bf8b07843abd304e54b33c98788ed160f153a4729e8"
+    },
+    "design/intro-v01/preview.cjs": {
+      "bytes": 1498,
+      "sha256": "18b479a2b60d749af612b28181b12d00054614073b955958fb60ea96af4a4111"
+    },
+    "design/intro-v01/touch-check.cjs": {
+      "bytes": 4695,
+      "sha256": "36349634b59690bd819ec4be51679aaf3f02ba613f85fd41bcaac72c8e363e1e"
+    },
+    "design/intro-v01/video-check.cjs": {
+      "bytes": 3421,
+      "sha256": "2d4807c3099f25a84a8c5a25784b6279e45a53461e5b460a7d9e794be03b37f5"
+    },
+    "design/keyframes/README.md": {
+      "bytes": 2397,
+      "sha256": "be11515c2f1016c0069afffcc7f3ada8de38ef952858431e4c5654f56d480e70"
+    },
+    "design/keyframes/capture.cjs": {
+      "bytes": 2174,
+      "sha256": "c0c68abf05d445da33a3db35e8602c5c6541f2c26e466d9ed6e97dbc7f7de837"
+    },
+    "design/keyframes/disc.png": {
+      "bytes": 4619748,
+      "sha256": "f906329d25832c88f10d1f30dafb44a739f49f2237f26c04e0bbb4146032dcc8"
+    },
+    "design/keyframes/frames.cjs": {
+      "bytes": 4293,
+      "sha256": "d626dfca16fddc39206d9502ee5133385c5d391b420993dd5b4decf8fa19f4ea"
+    },
+    "design/keyframes/grain.svg": {
+      "bytes": 491,
+      "sha256": "94fc6f18ba1736d3f1d802d23efbe1f302d03dfbb6a85f21bfb6c0d566cd04eb"
+    },
+    "design/keyframes/layout.css": {
+      "bytes": 7238,
+      "sha256": "fe3325e02a02f8ebb0f11c22f8aafcc673f878232aeb63ccf20e5a7893835f7c"
+    },
+    "design/keyframes/medal.py": {
+      "bytes": 7794,
+      "sha256": "5bc3526e849501842abda293d9eca79c1a972ff9e155710f978d495cae41db8e"
+    },
+    "design/keyframes/render.sh": {
+      "bytes": 189,
+      "sha256": "372177115fd30f62b1e9e47db3fc8a4cc88298c17cb522963841ee40668772f7"
+    },
+    "design/keyframes/sample.json": {
+      "bytes": 810,
+      "sha256": "1294459c32af193b7d9d6ff33b6803beadebab71014c0020414a51b9a1c37853"
+    },
+    "design/keyframes/screen.png": {
+      "bytes": 480566,
+      "sha256": "2ff75d15b66366af1cc23886cf23ecb6455f752c3dba82aed5f376ed229014bf"
+    },
+    "design/keyframes/test.png": {
+      "bytes": 890702,
+      "sha256": "c0397eec99014aefefc612ce51923a1a34b54d10c4f9e1601003a6a0d50f2dd5"
+    },
+    "design/prepare.py": {
+      "bytes": 1024,
+      "sha256": "2f26995d16b9c867db152d160aad26774e28cd8582fc0d92e35c386abce0b594"
+    },
+    "design/record-refresh/README.md": {
+      "bytes": 231,
+      "sha256": "21c4b1ccef5bf787f81b2f4d709f9e48c1a6a3a579a0814281e600f27430c6c8"
+    },
+    "design/record-refresh/captions.zh.vtt": {
+      "bytes": 1071,
+      "sha256": "63252dd11e8638f48761a2997f8f16b8a4755778f259bccf75309affb5ecdd0f"
+    },
+    "design/record-refresh/encode.py": {
+      "bytes": 2809,
+      "sha256": "ae192e8219d8c5720e6917da82714341a716b7dbb3a54594488477fe560e602d"
+    },
+    "design/record-refresh/media.py": {
+      "bytes": 2566,
+      "sha256": "aea285857956008c56b6c53128df6fbb046a1d7f29e9236745a2d481d67b95fd"
+    },
+    "design/record-refresh/pack.py": {
+      "bytes": 4168,
+      "sha256": "1a269e8dade6f223eaf9a49b5d4e67b94041ac17e86f46191189f53941e017b1"
+    },
+    "design/record-refresh/phone.html": {
+      "bytes": 555,
+      "sha256": "4af46a8de3185e940fccd14e4d2d7e9f611ce180ed46d8f5de8decff02bf0de8"
+    },
+    "design/record-refresh/prepare.cjs": {
+      "bytes": 950,
+      "sha256": "21a43b059859dab4bdc4951910b57980ef7bf18cd401b5c047235d349a76a269"
+    },
+    "design/record-refresh/record.cjs": {
+      "bytes": 6768,
+      "sha256": "79f8025d36e2bac6454168dba2f567e7d30a3ca49dc4d548a5eba6b53465ec23"
+    },
+    "design/record-refresh/review.tpl": {
+      "bytes": 8849,
+      "sha256": "2ce9f7a46ce8ddc41a71bc21c07fed15bd3c6be26443a72eb3deb8ad145e5b86"
+    },
+    "design/record-refresh/show.css": {
+      "bytes": 3562,
+      "sha256": "c256c955aaf3cc9d02c1c8e95801fc55f08e47e7082a4f63033482b846a679a2"
+    },
+    "design/record-refresh/site.cjs": {
+      "bytes": 1318,
+      "sha256": "c66e160c8d0afec4fb041562d2343723cc16a1fbd7614667752f796ac928c9bd"
+    },
+    "design/record-refresh/verify.cjs": {
+      "bytes": 3567,
+      "sha256": "d328f5f179c09c743d9c72ba0e02f487dfeadf43454bcd49e5502b47e0dfc325"
+    },
+    "design/record-refresh/分享文案.md": {
+      "bytes": 1683,
+      "sha256": "036ab7299478a4f4a5c525930c2cdf8c9375be31319f166e24c9eb94e36eb635"
+    },
+    "design/record-refresh/接入.md": {
+      "bytes": 865,
+      "sha256": "9a83790bbf1a3c8b15dde8c11ddc28f9987080c7d49ad963a5457e4f77ad2fbc"
+    },
+    "design/record-refresh/素材说明.md": {
+      "bytes": 3767,
+      "sha256": "aa0db0067b4c09a242ab25b74c285c6b541b2e9e931d4d7f3e41fefb4071ac3e"
+    },
+    "design/requirements-media.txt": {
+      "bytes": 49,
+      "sha256": "f288154b1a421b991865e4007242ed8dcdb44421d11fd9f91612df62b27bbba0"
+    },
+    "design/showcase-v01/.gitignore": {
+      "bytes": 7,
+      "sha256": "181314065df2f2fdaf920b1a8b5311daa216a2d6489a06ada5b49cc514d89417"
+    },
+    "design/showcase-v01/README.md": {
+      "bytes": 3191,
+      "sha256": "2bad77d763ac8c081c8c31d58f8d5ca1ca9f773a63e85552fff8845ddc2cf04a"
+    },
+    "design/showcase-v01/captions.zh.vtt": {
+      "bytes": 1071,
+      "sha256": "63252dd11e8638f48761a2997f8f16b8a4755778f259bccf75309affb5ecdd0f"
+    },
+    "design/showcase-v01/cuts.py": {
+      "bytes": 797,
+      "sha256": "1c7f6fb6d02e1f517e7fba8bebe672d6501a5307e46c489a7d9fd1b4b84489b1"
+    },
+    "design/showcase-v01/delivery-v01.json": {
+      "bytes": 8203,
+      "sha256": "74b18c2b00f5dae4c814090f5abf9a72f0527985cd5298098a33fc9285b5ec98"
+    },
+    "design/showcase-v01/encode.py": {
+      "bytes": 2809,
+      "sha256": "ae192e8219d8c5720e6917da82714341a716b7dbb3a54594488477fe560e602d"
+    },
+    "design/showcase-v01/gallery.cjs": {
+      "bytes": 6094,
+      "sha256": "938262d67b04f0a671b3b1a9353e6e308e20e663ee2bd8a687c58f7c6f861a42"
+    },
+    "design/showcase-v01/layers.py": {
+      "bytes": 576,
+      "sha256": "e073bc0d8b7e4f332aee4a590ca6865a764840cd71d43f087218ea0b72e4a89f"
+    },
+    "design/showcase-v01/media.py": {
+      "bytes": 3281,
+      "sha256": "0f47b13e5d4d562a31d3c54dd7f24875552f9a28efee01b048bb48734b802a91"
+    },
+    "design/showcase-v01/pack.py": {
+      "bytes": 4138,
+      "sha256": "b977f748f869b7a3440e653d901c3be8b42cdb2a4208c3d53651317314665ffe"
+    },
+    "design/showcase-v01/portfolio-cover.html": {
+      "bytes": 967,
+      "sha256": "31923df6666841727934e016d81388eaa2a14d0568ef3876c4eb1d14300ea775"
+    },
+    "design/showcase-v01/portfolio-gallery.cjs": {
+      "bytes": 5145,
+      "sha256": "3e561845d45d1d72a76a2365c21939a004728fae3ce60676aa65b127b5111fb1"
+    },
+    "design/showcase-v01/portfolio-layout.css": {
+      "bytes": 2307,
+      "sha256": "5642aa7fcf55832859e365120569a86b91acec6b2ec94bb795f08c43082cde4d"
+    },
+    "design/showcase-v01/probe.cjs": {
+      "bytes": 849,
+      "sha256": "21d9ea35fea340b5c24f81fdab063950191aa86a9909830f08cfd8a0a5e88478"
+    },
+    "design/showcase-v01/record.cjs": {
+      "bytes": 6768,
+      "sha256": "79f8025d36e2bac6454168dba2f567e7d30a3ca49dc4d548a5eba6b53465ec23"
+    },
+    "design/showcase-v01/review.tpl": {
+      "bytes": 8666,
+      "sha256": "1d70ef7decf9cb833b53a0c5ea9bb4255a8fcbebccb99359d8514db3c6322f9d"
+    },
+    "design/showcase-v01/show.css": {
+      "bytes": 3562,
+      "sha256": "c256c955aaf3cc9d02c1c8e95801fc55f08e47e7082a4f63033482b846a679a2"
+    },
+    "design/showcase-v01/site.cjs": {
+      "bytes": 1318,
+      "sha256": "c66e160c8d0afec4fb041562d2343723cc16a1fbd7614667752f796ac928c9bd"
+    },
+    "design/showcase-v01/verify-media.sh": {
+      "bytes": 350,
+      "sha256": "c44d0d3e70c41375184322694d114b5edcb9c09adc844b7f63e88d972d40ce80"
+    },
+    "design/showcase-v01/verify.cjs": {
+      "bytes": 3561,
+      "sha256": "a8c91a07dcd230ed0bff50cd1efbbe1c6e8a70aae04a479004d2b52793696595"
+    },
+    "design/showcase-v01/分享文案.md": {
+      "bytes": 2143,
+      "sha256": "2f7d88159b05cb9a4b1b5e7383f88d19f6c286db0bc8e635685c5ee8cd78669c"
+    },
+    "design/showcase-v01/接入.md": {
+      "bytes": 853,
+      "sha256": "1a613836e8496aa752a1dd3a641734835a37edb05425355dc9df07ec417679ee"
+    },
+    "design/showcase-v01/素材说明.md": {
+      "bytes": 3779,
+      "sha256": "5b7958ea011b2e173b5b8c2ef1daebbb2fdb4076d7f1dad160fcdd29ae43b3ee"
+    },
+    "design/verify.py": {
+      "bytes": 526,
+      "sha256": "1b3504551048bc47851134ace81ad66d1936ee6fe758988d222e6fee8cf17b5f"
+    },
+    "展示素材/01-作品图集/PNG/01-cover.png": {
+      "bytes": 1732373,
+      "sha256": "d2ca739bdbbb095de1eccb0e239e1e82f5100b93b9a7574b0888d4e3246fe9c0"
+    },
+    "展示素材/01-作品图集/PNG/02-dashboard.png": {
+      "bytes": 2155819,
+      "sha256": "4ac4ddb68147bfb74cdf780e85e243bce012b3148dc1c3f8db36b9c8e5c5757f"
+    },
+    "展示素材/01-作品图集/PNG/03-reason.png": {
+      "bytes": 1943961,
+      "sha256": "0bca675a590e5cf3b5c27b03b8d68d67ab134dfe2a9e9733b8e4500083af853a"
+    },
+    "展示素材/01-作品图集/PNG/04-trend.png": {
+      "bytes": 1995428,
+      "sha256": "530be1a082fb8a84378e9ce4344b33398e1547d80b3bd88e4dc1080a58e0b7b1"
+    },
+    "展示素材/01-作品图集/PNG/05-windows.png": {
+      "bytes": 2089026,
+      "sha256": "266d58168202956b0831223348cfe0e7fa96f9178edc5ad6ef99f47cee16a802"
+    },
+    "展示素材/01-作品图集/PNG/06-archive.png": {
+      "bytes": 2285785,
+      "sha256": "4b90b6edfc1094d648ca142355ec9d2ff424e29b99b8de511207458f763f3708"
+    },
+    "展示素材/01-作品图集/WebP/01-cover.webp": {
+      "bytes": 255706,
+      "sha256": "62d57c8045d590cfb92c3255d3b9c49dba4a7a165d5842aed6a2324c4f2604b4"
+    },
+    "展示素材/01-作品图集/WebP/02-dashboard.webp": {
+      "bytes": 350200,
+      "sha256": "7d9531abd658e62d1dcff043b5d4242b7d0327ded98a5eaf3e8e190de2b6f69c"
+    },
+    "展示素材/01-作品图集/WebP/03-reason.webp": {
+      "bytes": 305260,
+      "sha256": "dc3ba180d40167a9642f4f2a2dc44e75838422dd3b4c1fa527b710147a48a8a6"
+    },
+    "展示素材/01-作品图集/WebP/04-trend.webp": {
+      "bytes": 307950,
+      "sha256": "bfa82c9754972fb6884f64bff9bc4bdb82476829d0d6de23ef08854fe2f362dc"
+    },
+    "展示素材/01-作品图集/WebP/05-windows.webp": {
+      "bytes": 338448,
+      "sha256": "78168b825cd632908275c275b9b9b770eb5e0305bf6204807ff9cc2eb747836e"
+    },
+    "展示素材/01-作品图集/WebP/06-archive.webp": {
+      "bytes": 391412,
+      "sha256": "db29cb4f4beca4d252105386033f4d5c2b696cd08f17134fa98dac36ac7e2db5"
+    },
+    "展示素材/01-作品图集/图集总览.jpg": {
+      "bytes": 576534,
+      "sha256": "6ee8e8b4386aa5301251ad948b6544bafc046f6b6e74844440714e8f4f7f1758"
+    },
+    "展示素材/02-宣传片/宣传片封面.jpg": {
+      "bytes": 347959,
+      "sha256": "f4a45e3cafc7d32190c7f1b3ae69f076b0b288aa326a62a6e49b04f173400761"
+    },
+    "展示素材/02-宣传片/红利观察-20秒-网页.mp4": {
+      "bytes": 10077978,
+      "sha256": "a08861cc4a6af4e7fc09820ea1244acc0957f728981dfa06b1ec84dde1b2b8cb"
+    },
+    "展示素材/02-宣传片/红利观察-20秒-高清.mp4": {
+      "bytes": 22669272,
+      "sha256": "5ee05fe195ea93cf8a0d5e03904d8096d9f2a14e8628fc4f764d22dbe63a36c5"
+    },
+    "展示素材/02-宣传片/项目预览.gif": {
+      "bytes": 4547789,
+      "sha256": "b4c34323cd47e4b53360967ad452f3798212c57c5da2221a4ccb8c166801923f"
+    },
+    "展示素材/03-操作实录/区间切换.gif": {
+      "bytes": 320066,
+      "sha256": "7178e432347fd4e3dce618642fb08f04f6d5d1eb0f6723d5f3a5a428e7c3ec24"
+    },
+    "展示素材/03-操作实录/实录封面.jpg": {
+      "bytes": 138714,
+      "sha256": "3748bf3c1e9db1982969c219f02d34aa70c6a2d3a9dc388c6c0f68a8ffc8076c"
+    },
+    "展示素材/03-操作实录/操作实录-46秒-内嵌字幕.mp4": {
+      "bytes": 3107288,
+      "sha256": "83d9c7388dca2a9db006045cbc59fae348bc45ba80d60150250ad2cd78828a2d"
+    },
+    "展示素材/03-操作实录/操作实录-46秒.mp4": {
+      "bytes": 3199426,
+      "sha256": "02f6a967d65414c42e86795acccffc7c666b344407bb71c9ccd11e8efde45414"
+    },
+    "展示素材/03-操作实录/操作实录-46秒.zh.vtt": {
+      "bytes": 1071,
+      "sha256": "63252dd11e8638f48761a2997f8f16b8a4755778f259bccf75309affb5ecdd0f"
+    },
+    "展示素材/04-界面截图/01-dashboard.png": {
+      "bytes": 180323,
+      "sha256": "5961b997109b4560a2d1e6300ffeb82bef5f979a60cb78cc91790b897ba27aaa"
+    },
+    "展示素材/04-界面截图/02-reason.png": {
+      "bytes": 227044,
+      "sha256": "b38ec29657a64f2f4d81e944d995a47a174cbe030b349dfaa9668348a0a6c0b4"
+    },
+    "展示素材/04-界面截图/03-guide.png": {
+      "bytes": 137139,
+      "sha256": "dd3271021b05749c106140bb681a3223958ec53cddc36021ca157b693210fddb"
+    },
+    "展示素材/04-界面截图/04-year.png": {
+      "bytes": 180376,
+      "sha256": "ed145df044a53cdac2bd106eb24d0cef00c5f4db56b371329185683278cc88c3"
+    },
+    "展示素材/04-界面截图/05-comparison.png": {
+      "bytes": 182137,
+      "sha256": "5dc87bcf79d278614e11077202ad88a6286eb7fe4d9d5d7514d858931636d835"
+    },
+    "展示素材/04-界面截图/06-mobile.png": {
+      "bytes": 297282,
+      "sha256": "04661b952a2b31f2e0453fc8c65a2cfaaa3ee1dfab7a85fd98ec756b6805377c"
+    },
+    "展示素材/05-作品集接入/dividend/walkthrough.jpg": {
+      "bytes": 138714,
+      "sha256": "3748bf3c1e9db1982969c219f02d34aa70c6a2d3a9dc388c6c0f68a8ffc8076c"
+    },
+    "展示素材/05-作品集接入/dividend/walkthrough.mp4": {
+      "bytes": 3199426,
+      "sha256": "02f6a967d65414c42e86795acccffc7c666b344407bb71c9ccd11e8efde45414"
+    },
+    "展示素材/05-作品集接入/dividend/walkthrough.zh.vtt": {
+      "bytes": 1071,
+      "sha256": "63252dd11e8638f48761a2997f8f16b8a4755778f259bccf75309affb5ecdd0f"
+    },
+    "展示素材/05-作品集接入/dividend/watch/1.webp": {
+      "bytes": 255706,
+      "sha256": "62d57c8045d590cfb92c3255d3b9c49dba4a7a165d5842aed6a2324c4f2604b4"
+    },
+    "展示素材/05-作品集接入/dividend/watch/2.webp": {
+      "bytes": 350200,
+      "sha256": "7d9531abd658e62d1dcff043b5d4242b7d0327ded98a5eaf3e8e190de2b6f69c"
+    },
+    "展示素材/05-作品集接入/dividend/watch/3.webp": {
+      "bytes": 305260,
+      "sha256": "dc3ba180d40167a9642f4f2a2dc44e75838422dd3b4c1fa527b710147a48a8a6"
+    },
+    "展示素材/05-作品集接入/dividend/watch/4.webp": {
+      "bytes": 307950,
+      "sha256": "bfa82c9754972fb6884f64bff9bc4bdb82476829d0d6de23ef08854fe2f362dc"
+    },
+    "展示素材/05-作品集接入/dividend/watch/5.webp": {
+      "bytes": 338448,
+      "sha256": "78168b825cd632908275c275b9b9b770eb5e0305bf6204807ff9cc2eb747836e"
+    },
+    "展示素材/05-作品集接入/dividend/watch/6.webp": {
+      "bytes": 391412,
+      "sha256": "db29cb4f4beca4d252105386033f4d5c2b696cd08f17134fa98dac36ac7e2db5"
+    },
+    "展示素材/05-作品集接入/dividend/watch/film.mp4": {
+      "bytes": 10077978,
+      "sha256": "a08861cc4a6af4e7fc09820ea1244acc0957f728981dfa06b1ec84dde1b2b8cb"
+    },
+    "展示素材/05-作品集接入/dividend/watch/poster.jpg": {
+      "bytes": 347959,
+      "sha256": "f4a45e3cafc7d32190c7f1b3ae69f076b0b288aa326a62a6e49b04f173400761"
+    },
+    "展示素材/05-作品集接入/dividend.json": {
+      "bytes": 1534,
+      "sha256": "73d01b94f70e74cbb1d2e56756c79eebd05ad5c46be72e4692eb94541b19e5d2"
+    },
+    "展示素材/05-作品集接入/dividend.svg": {
+      "bytes": 330,
+      "sha256": "f0ffe59051d172889b1b5b6f14b82fc031c3724429154de14cb708a01abbf04a"
+    },
+    "展示素材/05-作品集接入/接入说明.md": {
+      "bytes": 865,
+      "sha256": "9a83790bbf1a3c8b15dde8c11ddc28f9987080c7d49ad963a5457e4f77ad2fbc"
+    },
+    "展示素材/index.html": {
+      "bytes": 10722,
+      "sha256": "fb7c5476c737a3052c840e18050d878f3621866b66a33fab438f4397f9f9ed41"
+    },
+    "展示素材/分享文案.md": {
+      "bytes": 1683,
+      "sha256": "036ab7299478a4f4a5c525930c2cdf8c9375be31319f166e24c9eb94e36eb635"
+    },
+    "展示素材/素材说明.md": {
+      "bytes": 3767,
+      "sha256": "aa0db0067b4c09a242ab25b74c285c6b541b2e9e931d4d7f3e41fefb4071ac3e"
+    },
+    "展示素材/红利指数观察-展示素材.zip": {
+      "bytes": 37260911,
+      "sha256": "682996444ee695798841dcd2db8c479f6110a64cd5ac80a9f53e6ae02cedfc1f"
+    },
+    "design/inputs/README.md": {
+      "bytes": 870,
+      "sha256": "54d8f867f33dcd07b21a5571306e2fd8608e4d3e09159dd5ebbdcc0a74c0e40e"
+    }
+  }
+}

@@ -1,0 +1,234 @@
+{
+  "archive": "红利观察-展示素材.zip",
+  "size": 39494481,
+  "sha256": "c7dbd06784665bea0a5d2a4414e142da6b00e0b9825f730d8349d952944581bc",
+  "count": 30,
+  "localCount": 46,
+  "files": {
+    "index.html": {
+      "size": 10602,
+      "sha256": "3cf59b041bc167a37f1daa59b73d5a263fb535f6909629da427259cf18fc6dbf",
+      "inZip": true
+    },
+    "素材说明.md": {
+      "size": 3779,
+      "sha256": "5b7958ea011b2e173b5b8c2ef1daebbb2fdb4076d7f1dad160fcdd29ae43b3ee",
+      "inZip": true
+    },
+    "分享文案.md": {
+      "size": 2143,
+      "sha256": "2f7d88159b05cb9a4b1b5e7383f88d19f6c286db0bc8e635685c5ee8cd78669c",
+      "inZip": true
+    },
+    "01-作品图集/图集总览.jpg": {
+      "size": 604586,
+      "sha256": "35d75f19defd0a492449af5d676cc61d08dea14f0a09631344025b99d1c4d9be",
+      "inZip": true
+    },
+    "01-作品图集/PNG/01-yield.png": {
+      "size": 2676028,
+      "sha256": "a079304e0589fa8db94488b6d78414364287aee194536421b34ca30b1687e10a",
+      "inZip": true
+    },
+    "01-作品图集/PNG/02-archive.png": {
+      "size": 2622690,
+      "sha256": "435bd91f78b68a5a57cc07c4cf906c8e245c4fa992b27eb04449c75d68e4e835",
+      "inZip": true
+    },
+    "01-作品图集/PNG/03-bond.png": {
+      "size": 1897508,
+      "sha256": "ae4a0393529064558848817a172431f91139b461d4e29c28f5ae879f13ccbae6",
+      "inZip": true
+    },
+    "01-作品图集/PNG/04-spread.png": {
+      "size": 2033032,
+      "sha256": "4a5a11f2f589a3286ef50f1fada06f18b029275c7119111f2ae6a13019a3f650",
+      "inZip": true
+    },
+    "01-作品图集/PNG/05-windows.png": {
+      "size": 2393413,
+      "sha256": "eb48723862c08386ad8234f810f70af96e6bd880a3604c21158c286459802784",
+      "inZip": true
+    },
+    "01-作品图集/PNG/06-decision.png": {
+      "size": 2453879,
+      "sha256": "83195c025f831a66e254b5903d76bc6df213d8dd0414a7723b0952ce37deef04",
+      "inZip": true
+    },
+    "01-作品图集/WebP/01-yield.webp": {
+      "size": 476452,
+      "sha256": "d7389dc86e1b98b07a45ed0394c68cf1ddeedf67f800914a787a82eb94e35c0e",
+      "inZip": true
+    },
+    "01-作品图集/WebP/02-archive.webp": {
+      "size": 429562,
+      "sha256": "df7da1ec267cdab6a3b74a6e68730dd463ce8922cbda4f108316382290063876",
+      "inZip": true
+    },
+    "01-作品图集/WebP/03-bond.webp": {
+      "size": 318408,
+      "sha256": "8bb8edb6edbcc7bb04335c048b53820ce91e76c746f9af90222c0d92d5e01774",
+      "inZip": true
+    },
+    "01-作品图集/WebP/04-spread.webp": {
+      "size": 302552,
+      "sha256": "a4ccbba02ef9eb25315b9b517d42910867c1b8e85f5e11313fae5c88f180b069",
+      "inZip": true
+    },
+    "01-作品图集/WebP/05-windows.webp": {
+      "size": 376332,
+      "sha256": "0e6a8cc4859c21b25cddc82c4f8e5e3d8002f85bce06fd4ca98e19deb118ba00",
+      "inZip": true
+    },
+    "01-作品图集/WebP/06-decision.webp": {
+      "size": 378234,
+      "sha256": "af5f5445c5ea2811e36bb0fc43128bbcf21e50cb871a832b0666c978df5b5fa6",
+      "inZip": true
+    },
+    "02-宣传片/红利观察-20秒-网页.mp4": {
+      "size": 10077978,
+      "sha256": "a08861cc4a6af4e7fc09820ea1244acc0957f728981dfa06b1ec84dde1b2b8cb",
+      "inZip": true
+    },
+    "02-宣传片/宣传片封面.jpg": {
+      "size": 347959,
+      "sha256": "f4a45e3cafc7d32190c7f1b3ae69f076b0b288aa326a62a6e49b04f173400761",
+      "inZip": true
+    },
+    "02-宣传片/项目预览.gif": {
+      "size": 4547789,
+      "sha256": "b4c34323cd47e4b53360967ad452f3798212c57c5da2221a4ccb8c166801923f",
+      "inZip": true
+    },
+    "03-操作实录/操作实录-46秒.mp4": {
+      "size": 3170144,
+      "sha256": "ce169e77a7b08641ccd7ce9b6b98733a27504cdb3ca45f90c9e3b2181fb7e390",
+      "inZip": true
+    },
+    "03-操作实录/操作实录-46秒.zh.vtt": {
+      "size": 1071,
+      "sha256": "63252dd11e8638f48761a2997f8f16b8a4755778f259bccf75309affb5ecdd0f",
+      "inZip": true
+    },
+    "03-操作实录/操作实录-46秒-内嵌字幕.mp4": {
+      "size": 3159842,
+      "sha256": "31e5fd38da85032d21450461db69870564a94c58de0b5be8aacb1f8549ef1293",
+      "inZip": true
+    },
+    "03-操作实录/实录封面.jpg": {
+      "size": 138111,
+      "sha256": "53da74296428a0099af711b6e55b98c3a5806f9505c2eb3b6dcbe3a4d62b02f6",
+      "inZip": true
+    },
+    "03-操作实录/区间切换.gif": {
+      "size": 315171,
+      "sha256": "535130e1855f234509c408d3c8ad96c97d80e3a9c120c8aaabbf0280b7149504",
+      "inZip": true
+    },
+    "04-界面截图/01-dashboard.png": {
+      "size": 178897,
+      "sha256": "b01460bd1fe1507bc46a4728825f643a8cf1e23677cc4219860c0632618cc6e6",
+      "inZip": true
+    },
+    "04-界面截图/02-reason.png": {
+      "size": 226433,
+      "sha256": "14f3ac630477e15d8b1f71593b8cdcf3be0a0b9739ff79d16d0d585c35650449",
+      "inZip": true
+    },
+    "04-界面截图/03-guide.png": {
+      "size": 137139,
+      "sha256": "dd3271021b05749c106140bb681a3223958ec53cddc36021ca157b693210fddb",
+      "inZip": true
+    },
+    "04-界面截图/04-year.png": {
+      "size": 178954,
+      "sha256": "9f0ed25a36cb41a16a5678145b48ce7ac74c644073dad903106ad6036b5a4811",
+      "inZip": true
+    },
+    "04-界面截图/05-comparison.png": {
+      "size": 181543,
+      "sha256": "0483e68f5e8bce8d30763dcacb5b11ae2c9b0dd12af994852a69d44c603e539b",
+      "inZip": true
+    },
+    "04-界面截图/06-mobile.png": {
+      "size": 294788,
+      "sha256": "b8566e747db84898f6cb86807ade438eac3828488543e63ce4a67e674aac3761",
+      "inZip": true
+    },
+    "02-宣传片/红利观察-20秒-高清.mp4": {
+      "size": 22669272,
+      "sha256": "5ee05fe195ea93cf8a0d5e03904d8096d9f2a14e8628fc4f764d22dbe63a36c5",
+      "inZip": false
+    },
+    "05-作品集接入/接入说明.md": {
+      "size": 853,
+      "sha256": "1a613836e8496aa752a1dd3a641734835a37edb05425355dc9df07ec417679ee",
+      "inZip": false
+    },
+    "05-作品集接入/dividend.svg": {
+      "size": 330,
+      "sha256": "f0ffe59051d172889b1b5b6f14b82fc031c3724429154de14cb708a01abbf04a",
+      "inZip": false
+    },
+    "05-作品集接入/dividend.json": {
+      "size": 1666,
+      "sha256": "cb3e81dde0cf4993d540039c4561e5b53687f95da4a3127b309bbafac64eb23d",
+      "inZip": false
+    },
+    "05-作品集接入/dividend/walkthrough.mp4": {
+      "size": 3170144,
+      "sha256": "ce169e77a7b08641ccd7ce9b6b98733a27504cdb3ca45f90c9e3b2181fb7e390",
+      "inZip": false
+    },
+    "05-作品集接入/dividend/walkthrough.zh.vtt": {
+      "size": 1071,
+      "sha256": "63252dd11e8638f48761a2997f8f16b8a4755778f259bccf75309affb5ecdd0f",
+      "inZip": false
+    },
+    "05-作品集接入/dividend/walkthrough.jpg": {
+      "size": 138111,
+      "sha256": "53da74296428a0099af711b6e55b98c3a5806f9505c2eb3b6dcbe3a4d62b02f6",
+      "inZip": false
+    },
+    "05-作品集接入/dividend/watch/film.mp4": {
+      "size": 10077978,
+      "sha256": "a08861cc4a6af4e7fc09820ea1244acc0957f728981dfa06b1ec84dde1b2b8cb",
+      "inZip": false
+    },
+    "05-作品集接入/dividend/watch/poster.jpg": {
+      "size": 347959,
+      "sha256": "f4a45e3cafc7d32190c7f1b3ae69f076b0b288aa326a62a6e49b04f173400761",
+      "inZip": false
+    },
+    "05-作品集接入/dividend/watch/1.webp": {
+      "size": 476452,
+      "sha256": "d7389dc86e1b98b07a45ed0394c68cf1ddeedf67f800914a787a82eb94e35c0e",
+      "inZip": false
+    },
+    "05-作品集接入/dividend/watch/2.webp": {
+      "size": 429562,
+      "sha256": "df7da1ec267cdab6a3b74a6e68730dd463ce8922cbda4f108316382290063876",
+      "inZip": false
+    },
+    "05-作品集接入/dividend/watch/3.webp": {
+      "size": 318408,
+      "sha256": "8bb8edb6edbcc7bb04335c048b53820ce91e76c746f9af90222c0d92d5e01774",
+      "inZip": false
+    },
+    "05-作品集接入/dividend/watch/4.webp": {
+      "size": 302552,
+      "sha256": "a4ccbba02ef9eb25315b9b517d42910867c1b8e85f5e11313fae5c88f180b069",
+      "inZip": false
+    },
+    "05-作品集接入/dividend/watch/5.webp": {
+      "size": 376332,
+      "sha256": "0e6a8cc4859c21b25cddc82c4f8e5e3d8002f85bce06fd4ca98e19deb118ba00",
+      "inZip": false
+    },
+    "05-作品集接入/dividend/watch/6.webp": {
+      "size": 378234,
+      "sha256": "af5f5445c5ea2811e36bb0fc43128bbcf21e50cb871a832b0666c978df5b5fa6",
+      "inZip": false
+    }
+  }
+}

@@ -7,3 +7,8 @@ dist/
 hosting-auth.json
 node_modules/
 .venv/
+
+# Rebuildable media intermediates and historical candidates
+/design/**/build/
+/output/
+.DS_Store

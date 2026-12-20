@@ -1,0 +1,35 @@
+const { chromium }=require('playwright-core')
+const fs=require('node:fs'),path=require('node:path'),assert=require('node:assert/strict')
+const stats=require('../../web/stats.js')
+const snap=require('../../dist/snapshot.json')
+const view=require('../../web/decision.js').assess(snap,'H30269',false,Date.parse(snap.checked))
+const {rows,r,p,title,summary}=view
+const entry=stats.lowEntry(rows,5,r[5])
+assert.equal(r[0],'20261218')
+assert.deepEqual([r[3],r[8],r[5],p[3],p[5],entry.threshold,rows.length],[5.02,1.5054,3.5146,50.43,14.29,3.1311,2429])
+assert.equal(+(r[3]-r[8]).toFixed(4),r[5])
+const counts=Array(56).fill(0)
+for(const row of rows)counts[Math.floor((row[5]+2)/8*56)]++
+;(async()=>{
+  const browser=await chromium.launch({channel:'chrome'})
+  try{
+    const page=await browser.newPage({viewport:{width:390,height:844},deviceScaleFactor:3,isMobile:true,locale:'zh-CN',timezoneId:'Asia/Shanghai'})
+    await page.clock.setFixedTime(new Date(snap.checked))
+    await page.route('**/*',route=>{
+      const url=new URL(route.request().url())
+      const name=url.pathname==='/'?'index.html':url.pathname.slice(1)
+      if (url.hostname!=='preview.test'||!['snapshot.json','index.html','style.css','app.js','stats.js','decision.js','echarts.min.js','mark.svg'].includes(name))return route.abort()
+      return route.fulfill({path:path.resolve('../../dist',name)})
+    })
+    await page.goto('https://preview.test/?code=H30269#H30269')
+    await page.getByText(title,{exact:true}).first().waitFor()
+    assert((await page.locator('body').innerText()).includes(summary))
+    await page.waitForTimeout(1050)
+    await page.screenshot({path:'screen.png'})
+    const bins=await page.locator('#histogram .bin i').evaluateAll(nodes=>nodes.map(e=>parseFloat(e.style.height)))
+    assert.equal(bins.length,56)
+    assert(counts.every((c,i)=>Math.abs(100*c/Math.max(...counts)-bins[i])<.001))
+    fs.writeFileSync('sample.json',JSON.stringify({date:r[0],yield:r[3],bond:r[8],spread:r[5],rank:p[5],yieldRank:p[3],entry:entry.threshold,n:rows.length,counts,title,summary},null,2))
+    console.log(bins.length+' bins verified',title,summary)
+  }finally{await browser.close()}
+})()

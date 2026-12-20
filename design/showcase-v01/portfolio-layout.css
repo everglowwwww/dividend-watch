@@ -1,0 +1,29 @@
+header{font-size:42px}
+footer{font-size:27px}
+section h1,.archive h1,.three h1{font-size:103px;line-height:1.24;letter-spacing:-3px}
+section p,.archive p,.three p{font-size:43px;line-height:1.65;color:#c4c4c6;margin-top:54px}
+main.three .device{top:84px;left:1080px;width:676px}
+main.three section,main.archive section,.why section{top:345px}
+.why{background:radial-gradient(ellipse 42% 65% at 81% 51%,#282321 0%,transparent 85%),#0e0e0f}
+.why .panel{position:absolute;top:50%;right:115px;transform:translateY(-50%);width:940px;padding:62px 55px 57px;background:linear-gradient(147deg,#242426,#131315);box-shadow:inset 0 0 0 2px #ffffff20,0 48px 76px #0008;border-radius:46px}
+.why .panel h2{font-size:45px;letter-spacing:0;margin-bottom:41px}
+.why .panel h2 span{float:right;color:#aaa;font-weight:400;font-size:34px;line-height:60px}
+.fact{display:grid;grid-template-columns:1.55fr 1fr .78fr;align-items:center;gap:10px;height:106px;text-align:right;border-top:2px solid #ffffff14;font-size:36px}
+.fact b{font-weight:500}
+.fact>:first-child{text-align:left;color:#fff;text-decoration:none}
+.fact.hint,.fact.hint span{font-size:31px;color:#aaa}
+.fact:not(.hint)>:last-child{justify-self:end;color:#dadadd;background:#ffffff10;border-radius:15px;padding:7px 16px;font-size:32px;font-weight:500}
+.fact.low>:last-child{color:#62dbb2;background:#51ddb11a}
+.fact:nth-child(4){background:#ff882010;box-shadow:-20px 0 #ff882010,20px 0 #ff882010}
+.fact:nth-child(4)>:first-child{color:var(--orange)}
+.wideTitle{position:absolute;top:215px;left:120px;font-size:83px;letter-spacing:-2px;line-height:1.25}
+.history{background:radial-gradient(ellipse 73% 60% at 53% 65%,#271d16,transparent),#101011}
+.history img.plot{width:1320px;position:absolute;left:300px;top:695px;transform:translateY(-50%);border-radius:30px;box-shadow:0 36px 52px #0009}
+.windows .wideTitle{font-size:83px;top:215px;left:120px;right:auto}
+.windows .pair{top:368px;transform:scale(.88);transform-origin:top center;left:128px;right:128px}
+.read{top:185px}
+.read label{color:#d0d0d0;font-size:46px}
+.read b{font-size:115px;margin:20px 0 0;letter-spacing:0;font-weight:600}
+.read strong{color:#d5d5d7!important;font-size:38px;font-weight:400;letter-spacing:.01em}
+.windows article:first-child b{color:#59dfb7}
+.archive .stack{left:802px;top:10px}

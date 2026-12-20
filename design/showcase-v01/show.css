@@ -1,0 +1,25 @@
+.archive{background:radial-gradient(ellipse 53% 65% at 71% 55%,#332317 0%,#1a1714 29%,#0e0e10 64%,#0b0b0d 100%)}
+.stack{position:absolute;top:1px;left:787px;width:1220px;filter:drop-shadow(0 38px 28px #000a)}
+.spark{fill:#fffae5;filter:drop-shadow(0 0 6px #ffe391) drop-shadow(0 0 12px #ff7c00) drop-shadow(0 0 22px #ff6700)}
+.archive section{top:334px}.archive h1{font-size:92px;letter-spacing:-4px;line-height:1.24}
+.archive p,.mob p{font-size:36px;line-height:1.76;color:#babbbe;letter-spacing:.4px;margin-top:68px}
+.archive strong{color:#fff;font-size:40px}
+.compare{background:radial-gradient(ellipse 62% 22% at 52% 68%,#27180f,transparent),linear-gradient(140deg,#141415,#0a0a0b 66%)}
+.equation{position:absolute;left:120px;right:120px;top:343px;display:flex;align-items:flex-end;justify-content:space-between;font-size:148px;line-height:1;letter-spacing:-.057em;font-weight:500}
+.equation label{font-size:40px;letter-spacing:0;display:block;margin-bottom:41px}.equation i{font-size:110px;font-weight:300;font-style:normal;color:#9d9da0;padding-bottom:22px}
+.equation em{font-size:100px;margin-left:9px;color:#f9f7f6}.equation div:last-child{font-size:175px;color:#ff8939;margin-bottom:-10px}.equation div:last-child label{margin-bottom:24px}.equation small{font-size:37px;margin-left:16px;color:#fff}
+.ruler{position:absolute;left:0;top:601px;overflow:visible}.glow{stroke:#ffbe6a;stroke-width:4px;fill:none;filter:drop-shadow(0 0 4px #ff6e00) drop-shadow(0 0 9px #ff6f00)}
+.windows{background:radial-gradient(ellipse 64% 66% at 53% 46%,#211d1a,#0d0d0e 82%)}.windows h1{position:absolute;right:121px;top:90px;font-size:50px;letter-spacing:-1px}
+.pair{display:flex;position:absolute;left:160px;right:160px;top:243px;justify-content:space-between}
+article{width:730px;text-align:center}
+.dial{position:relative;width:690px;height:690px;margin:auto;border-radius:50%;background:conic-gradient(from 111deg,#292929,#090909,#686868,#151515,#353536,#0b0b0b,#757577,#292929);box-shadow:0 24px 42px #000b,inset 0 0 4px #fff8,inset 0 0 15px black}
+.dial:before,.dial:after{content:'';position:absolute;border-radius:50%;inset:6px;background:repeating-conic-gradient(#111 0 .27deg,#666 .5deg,#222 .78deg,#111 1deg)}
+.dial:after{inset:18px;background:radial-gradient(ellipse 73% 68% at 33% 23%,#29292a,#151517 50%,#0b0b0b);box-shadow:0 1px 3px 3px #000,inset 0 0 5px 1px #ffffff56,inset 0 0 28px 12px #000c}
+.dial svg{position:relative;z-index:2;overflow:visible}.dial text{fill:#aaa;font-size:22px;text-anchor:middle}
+.read{position:absolute;inset:204px 0 auto;z-index:3}.read label{font-size:39px;font-weight:500}.read b{display:block;font-size:127px;letter-spacing:-6px;line-height:1.24;font-weight:500}.read span{font-size:68px;letter-spacing:-3px;margin-left:6px}
+.read strong{font-size:40px;font-weight:550;display:block;margin-top:24px}article:first-child strong{color:#56dfb7}
+article p{font-size:30px;letter-spacing:.2px;color:#b9b9bc;margin-top:42px}
+.mob{width:1600px;height:1000px;background:radial-gradient(ellipse 45% 80% at 73% 45%,#29231e,transparent),#0b0b0c}
+.mob header{top:100px}.mob section{top:300px}.mob h1{font-size:72px;line-height:1.25}.mob p{font-size:32px;margin-top:50px}
+.mob footer{bottom:168px}.holder{position:absolute;left:963px;top:23px;width:402px;height:856px;border:1px solid #ffffff38;border-radius:8px;background:#080809;box-shadow:0 25px 55px #0009}
+.subtitle{display:flex;align-items:center;justify-content:center;width:1600px;height:100px;font-size:34px;color:#f4f3f2;background:#0b0b0c;font-weight:500;letter-spacing:.5px}

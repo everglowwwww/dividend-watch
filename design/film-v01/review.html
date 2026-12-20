@@ -1,0 +1,19 @@
+<!doctype html><html lang="zh-CN"><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>红利观察 · 看懂红利估值，再决定。</title>
+<style>
+*{box-sizing:border-box}body{background:#0e0e0f;color:#fafafa;font:15px/1.5 system-ui,sans-serif;margin:auto;width:min(1150px,96%,(100vh - 160px)*1.6)}
+header,nav{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+header{margin:19px 0}h1{font-size:21px;margin:0;font-weight:600}small{color:#b2b2b6;font-size:13px}video{width:100%;display:block;aspect-ratio:1.6;background:#000;border-radius:8px}nav{margin:17px 0;justify-content:flex-start;gap:8px}button,a{font:inherit;color:#e1e1e4;cursor:pointer;text-decoration:none;border:0;background:#212124;padding:7px 12px;border-radius:8px}button:hover,button[aria-pressed=true]{color:#ff922e}a{margin-left:auto;background:transparent;color:#ff9c52}p{font-size:13px;color:#a3a3a8} @media(max-width:780px),(max-height:480px){body{width:96%}nav{font-size:13px}header{margin:12px 0}}
+</style>
+<header><h1>红利观察 <small>　有声初剪 01</small></h1><small>20 秒　·　60 帧 / 秒　·　立体声</small></header>
+<video controls playsinline preload="metadata" poster="poster.jpg" src="红利观察-20秒-预览.mp4"></video>
+<nav><button data-t="0">从头播放</button><button data-t="3.3">国债对照</button><button data-t="7">历史分布</button><button data-t="11.2">判断依据</button><button data-t="16">手机查看</button><button id="slow" aria-pressed="false">半速</button><button id="repeat" aria-pressed="false">循环</button><a href="红利观察-20秒-高清.mp4">打开高清版 ↗</a></nav>
+<p>历史数据演示 · 红利低波 H30269 · 2026-12-18。图表与操作经过宣传剪辑，采用真实网页截图和模拟手机视口。片中判断仅用于展示当日规则。</p>
+<script>
+const v=document.querySelector('video')
+for(const b of document.querySelectorAll('[data-t]'))b.onclick=()=>{v.currentTime=+b.dataset.t;v.play()}
+document.querySelector('#slow').onclick=function(){v.playbackRate=v.playbackRate===1?.5:1;this.setAttribute('aria-pressed',String(v.playbackRate===.5))}
+document.querySelector('#repeat').onclick=function(){v.loop=!v.loop;this.setAttribute('aria-pressed',String(v.loop))}
+document.addEventListener('visibilitychange',()=>{if(document.hidden)v.pause()})
+</script></html>

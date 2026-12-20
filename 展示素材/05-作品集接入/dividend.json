@@ -1,0 +1,69 @@
+{
+  "slug": "dividend",
+  "name": "红利指数观察",
+  "category": "红利指数估值工具",
+  "en": "Dividend Watch",
+  "cover": "dividend/watch/1",
+  "note": "每天更新中证红利和红利低波的估值，帮你对照历史，判断当前估值是高还是低。",
+  "films": [
+    {
+      "title": "看懂红利估值，再决定。",
+      "duration": "00:20",
+      "file": "dividend/watch/film.mp4",
+      "inline": true,
+      "sound": true
+    },
+    {
+      "title": "真实操作",
+      "duration": "00:46",
+      "file": "dividend/walkthrough.mp4",
+      "captions": "dividend/walkthrough.zh.vtt",
+      "showCaptions": true,
+      "sound": false
+    }
+  ],
+  "links": [
+    [
+      "打开红利指数观察",
+      "https://rapid-kernel-5n7v.here.now/"
+    ]
+  ],
+  "chapters": [
+    {
+      "title": "每日估值追踪",
+      "file": "dividend/watch/1",
+      "width": 1920,
+      "height": 1200
+    },
+    {
+      "title": "查看估值",
+      "file": "dividend/watch/2",
+      "width": 1920,
+      "height": 1200
+    },
+    {
+      "title": "判断依据",
+      "file": "dividend/watch/3",
+      "width": 1920,
+      "height": 1200
+    },
+    {
+      "title": "历史走势",
+      "file": "dividend/watch/4",
+      "width": 1920,
+      "height": 1200
+    },
+    {
+      "title": "切换区间",
+      "file": "dividend/watch/5",
+      "width": 1920,
+      "height": 1200
+    },
+    {
+      "title": "自动更新",
+      "file": "dividend/watch/6",
+      "width": 1920,
+      "height": 1200
+    }
+  ]
+}

@@ -1,0 +1,30 @@
+const {chromium}=require('playwright-core'),fs=require('fs'),path=require('path'),assert=require('assert/strict')
+const snap=require('../../dist/snapshot.json')
+const d=require('../keyframes/sample.json'), view=require('../../web/decision.js').assess(snap,'H30269',false,Date.parse(snap.checked))
+assert.deepEqual([view.r[0],view.r[3],view.r[5],view.p[5],view.rows.length],[d.date,d.yield,d.spread,d.rank,d.n])
+const save='build/'
+;(async()=>{
+const browser=await chromium.launch({channel:'chrome'})
+try{
+ const page=await browser.newPage({viewport:{width:1280,height:920},deviceScaleFactor:2,locale:'zh-CN',timezoneId:'Asia/Shanghai'})
+ await page.clock.setFixedTime(new Date(snap.checked))
+ await page.route('**/*',route=>{
+    const url=new URL(route.request().url()),name=url.pathname==='/'?'index.html':url.pathname.slice(1)
+    if(url.hostname!=='preview.test'||!['snapshot.json','index.html','style.css','app.js','stats.js','decision.js','echarts.min.js','mark.svg'].includes(name))return route.abort()
+    return route.fulfill({path:path.resolve('../../dist',name)})
+ })
+ await page.goto('https://preview.test/?code=H30269#H30269')
+ await page.getByText(d.title,{exact:true}).first().waitFor()
+ await page.waitForTimeout(1100)
+ assert((await page.locator('body').innerText()).includes(d.summary))
+ const bars=await page.locator('#histogram .bin i').evaluateAll(nn=>nn.map(n=>parseFloat(n.style.height)))
+ assert.equal(bars.length,56)
+ assert(bars.every((v,i)=>Math.abs(v-100*d.counts[i]/Math.max(...d.counts))<.001))
+ await page.screenshot({path:'desktop.png'})
+ for(const rule of ['#reason','#histogram .bars','#histogram .guide-line','.digest'])console.log(rule,await page.locator(rule).boundingBox())
+ await page.locator('#reason').click()
+ await page.waitForTimeout(400)
+ for(const rule of ['#dialog','.facts','.reason h3:nth-of-type(2)','.fact:nth-child(2)','.fact:nth-child(3)'])console.log(rule,await page.locator(rule).boundingBox())
+ await page.screenshot({path:'detail.png'})
+}finally{await browser.close()}
+})()

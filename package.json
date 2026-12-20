@@ -8,8 +8,15 @@
     "test:logic": "node tests/bands.cjs && node tests/ranges.cjs",
     "test:alerts": "python3 -m unittest discover -s tests -p 'test_*.py' -v",
     "test:browser": "node tests/site.cjs && node tests/range-page.cjs",
-    "preview": "python3 scripts/build.py && python3 -m http.server 8794 --bind 127.0.0.1 --directory dist"
+    "preview": "python3 scripts/build.py && python3 -m http.server 8794 --bind 127.0.0.1 --directory dist",
+    "design:prepare": "python3 design/prepare.py",
+    "design:gallery": "node design/showcase-v01/portfolio-gallery.cjs --layout",
+    "design:captions": "node design/record-refresh/prepare.cjs"
   },
-  "devDependencies": { "playwright-core": "1.55.0" },
-  "engines": { "node": ">=18" }
+  "devDependencies": {
+    "playwright-core": "1.55.0"
+  },
+  "engines": {
+    "node": ">=18"
+  }
 }
