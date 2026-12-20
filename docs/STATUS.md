@@ -2,7 +2,7 @@
 
 更新于2026-12-20。当前阶段为 **V1功能开发与手动验收完成，已上线，进入运行观察**。
 
-正式网址 https://rapid-kernel-5n7v.here.now/ 。仓库 https://github.com/everglowwwww/dividend-watch ，保持私有。更名只去掉验证阶段的check后缀，不改变产品网址。
+正式网址 https://rapid-kernel-5n7v.here.now/ 。仓库 https://github.com/everglowwwww/dividend-watch ，已公开。[产品介绍页](https://everglowwwww.github.io/dividend-watch/) 由同一仓库的 gh-pages 分支发布。
 
 **功能验收**
 
@@ -32,7 +32,7 @@
 **本次改名后的复核**
 
 - [采集与发布50602238572](https://github.com/everglowwwww/dividend-watch/actions/runs/50602238572)成功，正式网址和完整历史不变，发布后快照读回校验通过。
-- [正常巡检50602339736](https://github.com/everglowwwww/dividend-watch/actions/runs/50602339736)成功，工作流、站点变量和发布Secret在同一私有仓库中保留。
+- [正常巡检50602339736](https://github.com/everglowwwww/dividend-watch/actions/runs/50602339736)成功，工作流、站点变量和发布Secret在原仓库中保留。
 - npm test通过，覆盖24,478项边界检查、分析区间与历史截止检查，以及12项归档和提醒测试。
 - 正式网站的320、390、1360像素完整界面与分析窗口联动检查通过。本地文档链接检查通过，截图来自实际正式站点。
 - 已移除浏览器检查中的固定年份等待条件，避免下一年仍等待2026字样。早期临时发布脚本移到docs/archive/，不参与生产流程。

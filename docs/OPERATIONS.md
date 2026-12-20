@@ -2,9 +2,22 @@
 
 **访问与归属**
 
-正式站点为 https://rapid-kernel-5n7v.here.now/ ，手机与电脑使用同一网址。here.now免费账号下站点没有设置自动到期。当前代码与完整历史位于GitHub私有仓库 https://github.com/everglowwwww/dividend-watch 。网站、私有仓库和后台任务均不需要个人电脑保持开机。
+正式站点为 https://rapid-kernel-5n7v.here.now/ ，手机与电脑使用同一网址。here.now免费账号下站点没有设置自动到期。当前代码与完整历史位于 GitHub 公开仓库 https://github.com/everglowwwww/dividend-watch 。网站、仓库和后台任务均不需要个人电脑保持开机。
 
-仓库从 dividend-watch-check 更名，仓库身份和历史保留，网站网址不受影响。本机父项目中的旧部署文件夹仍叫 github-check，这是本地目录名，不是远端仓库名。仓库内 web/ 为唯一正式发布源，父项目 web/ 是早先的局域网版本。
+仓库从 dividend-watch-check 更名，仓库身份和历史保留，网站网址不受影响。本机父项目中的旧部署文件夹仍叫 github-check，这是本地目录名，不是远端仓库名。仓库内 web/ 为每日看板的发布源，父项目 web/ 是早先的局域网版本。
+
+**产品介绍页**
+
+[GitHub Pages](https://everglowwwww.github.io/dividend-watch/) 从同仓库 gh-pages 分支根目录发布。页面对应 main 的 showcase/ 目录，示例与影片固定到同一历史日期。看板使用 here.now 原网址，采集任务只更新看板。
+
+更新介绍页时，在 main 执行 `npm ci`，运行 `node design/intro-v01/preview.cjs`，按[浏览器检查说明](../design/intro-v01/README.md)验收。确认文件后仅提交所需改动，执行以下命令。发布前用 `git ls-tree -r --name-only HEAD:showcase` 检查目录内容。发布命令只取这一目录，保留旧的发布历史，不强制覆盖远端改动。
+
+```sh
+git fetch origin gh-pages
+tree=$(git rev-parse HEAD:showcase)
+release=$(git commit-tree "$tree" -p origin/gh-pages -m "Publish Showcase from $(git rev-parse --short HEAD)")
+git push --atomic origin main "$release:refs/heads/gh-pages"
+```
 
 **自动更新**
 

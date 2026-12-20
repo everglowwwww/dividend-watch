@@ -2,9 +2,9 @@
 
 每天打开一个固定网址，查看中证红利与红利低波的估值位置，理解当前分红相对国债的吸引力。
 
-**[打开红利观察](https://rapid-kernel-5n7v.here.now/)** · [指标手册](https://rapid-kernel-5n7v.here.now/guide.html#standards) · [开发状态与验收](docs/STATUS.md) · [更新记录](docs/CHANGELOG.md) · [维护说明](docs/OPERATIONS.md)
+**[产品介绍与互动体验](https://everglowwwww.github.io/dividend-watch/)** · **[打开红利观察](https://rapid-kernel-5n7v.here.now/)** · [指标手册](https://rapid-kernel-5n7v.here.now/guide.html#standards) · [开发状态与验收](docs/STATUS.md) · [更新记录](docs/CHANGELOG.md) · [维护说明](docs/OPERATIONS.md)
 
-V1 功能已上线，进入日常运行观察。仓库保持私有，网站可通过固定链接在手机和电脑查看。`dividend` 指股息、红利，`watch` 指持续观察。原仓库名 `dividend-watch-check` 用于验证阶段，现已更名为 `dividend-watch`。
+V1 功能已上线，进入日常运行观察。介绍页通过 GitHub Pages 发布，使用 2026 年 12 月 18 日的历史示例。手机和电脑都可以通过「打开红利观察」查看每日更新的看板。`dividend` 指股息、红利，`watch` 指持续观察。原仓库名 `dividend-watch-check` 用于验证阶段，现已更名为 `dividend-watch`。
 
 ![电脑端估值看板](assets/readme/dashboard.png)
 
@@ -29,7 +29,7 @@ V1 功能已上线，进入日常运行观察。仓库保持私有，网站可�
 ```mermaid
 flowchart TD
     A[中证与中债官方数据] --> B[GitHub Actions 定时采集]
-    C[私有仓库完整历史] <--> B
+    C[仓库完整历史] <--> B
     B --> D[here.now 固定网站]
     D --> E[手机与电脑浏览器]
     F[单独的云端巡检任务] -.读取网站状态与数据.-> D
@@ -97,6 +97,8 @@ TEST_URL=https://rapid-kernel-5n7v.here.now npm run test:browser
 
 ```text
 web/                 正式网站与指标手册
+showcase/            GitHub Pages 产品介绍、交互示例与影片
+design/intro-v01/    介绍页本地预览与浏览器检查
 scripts/             官方采集、构建、发布及巡检
 .github/workflows/   每日更新与定期巡检
 data/               完整历史、检查状态和来源记录
