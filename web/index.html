@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex,nofollow">
+<meta name="color-scheme" content="dark">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#080809">
+<link rel="icon" href="/mark.svg"><link rel="stylesheet" href="/style.css">
+<title>红利观察</title>
+<script defer src="/echarts.min.js"></script><script defer src="/stats.js"></script><script defer src="/decision.js"></script><script defer src="/app.js"></script>
+</head>
+<body>
+<header><div class="wrap top">
+  <a class="brand" href="/"><img src="/mark.svg" alt="" width="32">红利观察</a>
+  <nav aria-label="主导航">
+    <a href="/" id="back" aria-current="page">估值看板</a>
+    <a href="/#history" id="historyLink">历史数据</a>
+    <a href="/guide.html" id="help">指标手册</a>
+  </nav>
+  <div class="tools">
+    <button id="phone" hidden data-icon="qr" aria-label="手机查看">手机查看</button>
+    <button id="updates" class="round" aria-label="更新记录" title="更新记录" data-icon="clock"></button>
+  </div>
+</div></header>
+<main class="wrap">
+  <div id="notice" role="status">正在读取最新数据…</div>
+  <div id="content" hidden>
+    <section class="overview" aria-label="指数与收盘日期">
+      <div id="indices" aria-label="切换指数"><button data-code="H30269">红利低波</button><button data-code="000922">中证红利</button></div>
+      <div class="quote">
+        <span id="code"></span><span class="tick"><span id="close"></span><span id="change"></span></span>
+        <button id="pointRanks" aria-haspopup="dialog"><span>十年<em>点位</em>分位</span><b id="pointRank"></b></button>
+      </div>
+      <span class="treasury"><span>10年期国债</span> <b id="bond"></b></span>
+      <button id="status"><i></i><span id="date"></span></button>
+    </section>
+    <div class="panel digest">
+    <section class="decision">
+      <div class="call" aria-live="polite">
+        <div class="eyebrow"><span>买入参考</span><span>近十年估值</span></div>
+        <h1 id="verdict"></h1>
+        <p id="summary"></p>
+        <button id="reason"></button>
+      </div>
+      <figure id="spread">
+        <figcaption title="横轴为股息率差，柱高为交易日数">股息率差的十年分布 <span>单位为百分点</span></figcaption>
+        <div id="histogram" role="img"></div>
+      </figure>
+    </section>
+    <section id="cards" aria-label="四项核心指标与十年分位"></section>
+    </div>
+    <section class="panel trend" id="trend">
+      <div class="panel-head">
+        <h2>历史走势</h2>
+        <div id="ranges" aria-label="图表和表格区间">
+          <button data-y="1">1年</button><button data-y="3">3年</button><button data-y="5">5年</button><button data-y="10">10年</button><button data-y="0">全部</button><button data-y="-1" data-icon="calendar">自定义</button>
+        </div>
+        <div id="mode"><button data-mode="value">指标值</button><button data-mode="rank">历史分位</button></div>
+        <button id="expand" aria-label="放大图表" data-icon="expand"></button>
+      </div>
+      <div class="series-tools">
+        <div id="legend" aria-live="polite"></div>
+        <button id="chooseLines" aria-expanded="false" aria-controls="lines" data-icon="sliders">对比指标</button>
+      </div>
+      <div id="lines" role="group" aria-label="叠加走势指标" hidden></div>
+      <div id="chart" role="img" aria-label="所选指标历史走势"></div>
+      <div class="chart-foot"><span id="rangeText"></span><span id="axis"></span></div>
+    </section>
+    <section class="panel table" id="history">
+      <div class="panel-head">
+        <div class="tabs"><button id="compare">分位对照</button><button id="recent">近期数据</button></div>
+        <span id="sample"></span>
+        <label id="reference">参考分位<select id="q" aria-label="参考分位"></select></label>
+        <button id="export" data-icon="download">导出 CSV</button>
+      </div>
+      <div class="scroll"><table><thead id="thead"></thead><tbody id="tbody"></tbody></table></div>
+      <div id="note" class="hint"></div>
+    </section>
+    <p class="disclaimer">买入参考按历史估值规则生成，适用于有长期配置计划、能承受股票回撤的投资者。分红会变化，历史分位无法预测未来收益。</p>
+    <footer><span>数据来源　<a id="csi" target="_blank" rel="noopener">中证指数</a> · <a target="_blank" rel="noopener" href="https://yield.chinabond.com.cn/cbweb-pbc-web/pbc/showHistory">中债收益率曲线</a> · 历史存档</span><button id="sources" data-icon="database">更新记录</button></footer>
+  </div>
+</main>
+<dialog id="dialog"><div class="dialog-head"><h2 id="dtitle"></h2><button aria-label="关闭" data-icon="x" id="dismiss"></button></div><div id="detail"></div></dialog>
+</body></html>

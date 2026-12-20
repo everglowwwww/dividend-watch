@@ -1,0 +1,29 @@
+{
+  "purpose": "Local historical bootstrap for an independent personal dashboard; future updates should use official sources directly.",
+  "copied_at_utc": "2026-12-18T08:04:37.823421+00:00",
+  "history": {
+    "file": "author_history_20261218.json",
+    "source": "https://hongli-data-1255787974.cos.ap-beijing.myqcloud.com/data.json",
+    "source_snapshot_date": "2026-12-18",
+    "coverage": {
+      "000922": {
+        "rows": 3726,
+        "start": "20110815",
+        "end": "20261217"
+      },
+      "H30269": {
+        "rows": 3160,
+        "start": "20131219",
+        "end": "20261217"
+      }
+    },
+    "sha256": "e7dc1a815e9aab8e98cac28a25d09ada36a0c310ad1ab26608af153412808d49",
+    "note": "Author-curated history; recent overlap verified against CSI in prior research; full historical provenance not independently certified."
+  },
+  "treasury": {
+    "file": "treasury_10y_official_20060301_20261217.csv",
+    "source": "https://yield.chinabond.com.cn/cbweb-pbc-web/pbc/historyQuery",
+    "sha256": "8177b4fe37051902e1a4c0dbba574d8e9271e2acf0eddb76896f3fd87e82a774",
+    "note": "Retained official ChinaBond 10-year treasury yield series from the prior verified extraction."
+  }
+}

@@ -1,0 +1,28 @@
+const assert=require('node:assert/strict');
+const {chromium}=require(process.env.PLAYWRIGHT_MODULE||'playwright-core');
+(async()=>{
+ const base=process.env.TEST_URL||'http://127.0.0.1:8794';
+ const browser=await chromium.launch({channel:'chrome',headless:true});
+ try{
+  for(const width of [390,1360]){
+   const p=await browser.newPage({viewport:{width,height:900},isMobile:width<600,hasTouch:width<600});
+   const errors=[];p.on('pageerror',e=>errors.push(e.message));
+   await p.goto(base,{timeout:30000});await p.waitForSelector('.card',{timeout:20000});
+   assert.equal(await p.locator('.metric').count(),4);
+   const old=await p.locator('#close').innerText();
+   await p.locator('[data-code="000922"]').click();
+   assert.notEqual(await p.locator('#close').innerText(),old);
+   await p.locator('#updates').click();
+   assert.match(await p.locator('#detail').innerText(),/云端/);
+   await p.locator('#dismiss').click();
+   await p.locator('#chooseLines').click();assert(await p.locator('#lines').isVisible());
+   await p.locator('#help').click();await p.waitForSelector('#asof');
+   await p.waitForFunction(()=>document.querySelector('#asof').textContent.includes('2026'));
+   assert.equal(await p.locator('#priceCompare tbody tr').count(),5);
+   assert.equal(await p.evaluate(()=>document.documentElement.scrollWidth>innerWidth+1),false);
+   assert.deepEqual(errors,[]);
+   console.log('Passed dashboard, index switching, history chart, cloud status and guide',width);
+   await p.close();
+  }
+ }finally{await browser.close()}
+})().catch(e=>{console.error(e.message);process.exitCode=1});

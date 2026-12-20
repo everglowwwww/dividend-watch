@@ -43,7 +43,9 @@ def main():
             fail.append(c+' gap')
     text=json.dumps(data,sort_keys=True,allow_nan=False,indent=1)+'\n'
     dest.write_text(text)
-    state=dict(checked=datetime.now(CN).isoformat(timespec='seconds'),run=os.getenv('GITHUB_RUN_ID','local'),
+    dates={c:[summary.get(c+'-valuation',{}).get('latest'),summary.get(c+'-price',{}).get('latest'),summary.get('bond',{}).get('latest')] for c in CODES}
+    gaps={c:sum(1 for day in values.get(c+'-price',{}) if min(data[c],default='99999999')<=day<=max(data[c],default='0') and day not in data[c]) for c in CODES}
+    state=dict(checked=datetime.now(CN).isoformat(timespec='seconds'),run=os.getenv('GITHUB_RUN_ID','local'),dates=dates,gaps=gaps,
         trigger=os.getenv('GITHUB_EVENT_NAME','local'),sources=summary,errors=fail,ok=not fail,
         prior=before,total={c:len(data[c]) for c in CODES},last={c:max(data[c],default=None) for c in CODES},
         sha256=hashlib.sha256(text.encode()).hexdigest())

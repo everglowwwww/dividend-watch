@@ -1,0 +1,33 @@
+// Row order: date, close, PE2, D/P2, earnings spread, dividend spread, PE1, D/P1, 10Y.
+const stats = (() => {
+  const reversed = k => [3,4,5,7].includes(k)
+  function windowOf(data, years, start='', end='') {
+    const last = data.at(-1)[0]
+    if (years > 0) start = String(+last.slice(0,4)-years)+last.slice(4)
+    return data.filter(([d]) => (!start || d >= start) && (!end || d <= end))
+  }
+  function distribution(rows,k) {
+    const values = rows.map(r=>r[k]).filter(Number.isFinite).sort((a,b)=>a-b)
+    const rank = x => {
+      if(!Number.isFinite(x) || !values.length) return null
+      let a=0, b=values.length
+      while(a<b) {
+        const m=(a+b)>>1
+        // For closes, report the share strictly below x ("高于 ... 的交易日").
+        if(k===1 ? values[m]<x : values[m]<=x) a=m+1
+        else b=m
+      }
+      const p=Math.round(a/values.length*10000)
+      return (reversed(k)?10000-p:p)/100
+    }
+    const at = q => {
+      const p=(reversed(k)?100-q:q)/100*(values.length-1)
+      const i=Math.floor(p)
+      return values[i]+(values[Math.ceil(p)]-values[i])*(p-i)
+    }
+    return {rank, at, current:rank(rows.at(-1)[k])}
+  }
+  const level = p=>p<10?0:p<30?1:p<=70?2:p<=90?3:4
+  return {windowOf,distribution,level}
+})()
+if(typeof module!=='undefined') module.exports=stats
