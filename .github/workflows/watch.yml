@@ -1,0 +1,33 @@
+name: 红利观察更新巡检
+run-name: ${{ inputs.test_alert && '【测试提醒】红利观察通知演练' || '红利观察网站与数据巡检' }}
+on:
+  workflow_dispatch:
+    inputs:
+      test_alert:
+        description: '发送一封测试失败通知，不修改网站或历史数据'
+        type: boolean
+        default: false
+  schedule:
+    - cron: '47 1,7,13,19 * * *'
+permissions:
+  contents: read
+concurrency:
+  group: dividend-update-monitor
+  cancel-in-progress: false
+jobs:
+  inspect:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-python@v6
+        with:
+          python-version: '3.12'
+      - name: Install dependencies
+        run: python -m pip install --disable-pip-version-check -q -r requirements.txt
+      - name: Check published website and trading date
+        env:
+          HERENOW_SITE_SLUG: ${{ vars.HERENOW_SITE_SLUG }}
+          TEST_ALERT: ${{ inputs.test_alert || false }}
+        run: python scripts/watch.py
