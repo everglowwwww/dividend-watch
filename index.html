@@ -4,18 +4,18 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#0a0a0b">
-<meta name="description" content="红利观察，跟踪中证红利与红利低波。试着切换时间区间，看看同一天的股息率在历史中处于什么位置。">
-<title>红利观察 · Dividend Watch</title>
+<meta name="description" content="每天更新中证红利和红利低波的估值，帮你对照历史，判断当前估值是高还是低。">
+<title>红利指数观察 · Dividend Watch</title>
 <link rel="canonical" href="https://everglowwwww.github.io/dividend-watch/">
-<meta property="og:title" content="红利观察 · Dividend Watch">
-<meta property="og:description" content="股息率 5.02% 算便宜吗？亲手切换时间区间，看看同一天的估值分位如何变化。">
+<meta property="og:title" content="红利指数观察 · Dividend Watch">
+<meta property="og:description" content="查看中证红利和红利低波的每日估值，了解判断依据，对照历史走势。">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://everglowwwww.github.io/dividend-watch/">
-<meta property="og:image" content="https://everglowwwww.github.io/dividend-watch/media/poster.jpg">
+<meta property="og:image" content="https://everglowwwww.github.io/dividend-watch/media/cover.jpg">
 <link rel="icon" href="media/mark.svg">
-<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="style.css?v=2">
 <script defer src="example.js"></script>
-<script defer src="intro.js"></script>
+<script defer src="intro.js?v=2"></script>
 </head>
 <body>
 <svg class="defs" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
@@ -27,8 +27,8 @@
 </svg>
 <header class="top">
  <div class="wrap bar">
-  <a class="brand" href="#overview"><img src="media/mark.svg" alt="" width="29" height="29">红利观察</a>
-  <nav id="nav" aria-label="页面导航"><a href="#try">估值体验</a><a href="#explore">产品图解</a><a href="#film">影片与实录</a><a href="#faq">常见问题</a></nav>
+  <a class="brand" href="#overview"><img src="media/mark.svg" alt="" width="29" height="29">红利指数观察</a>
+  <nav id="nav" aria-label="页面导航"><a href="#explore">产品图解</a><a href="#try">估值体验</a><a href="#film">影片与实录</a><a href="#faq">常见问题</a></nav>
   <button type="button" id="motion" aria-label="暂停动效" title="暂停动效"><i></i></button>
   <a class="pill small" href="https://rapid-kernel-5n7v.here.now/" target="_blank" rel="noopener">打开看板 <svg><use href="#launch"/></svg></a>
   <button id="menu" aria-controls="nav" aria-expanded="false" aria-label="展开导航"><i></i></button>
@@ -39,10 +39,10 @@
   <div class="wrap hero-inner">
    <div class="intro">
     <p class="eyebrow">Dividend Watch</p>
-    <h1>看懂红利估值，<br>再做决定<span>。</span></h1>
-    <p class="lead">每天跟踪中证红利和红利低波。<br>对照国债利率和历史分位，看看股息率高不高。</p>
+    <h1>红利指数观察</h1>
+    <p class="lead">每天更新中证红利和红利低波的估值。<br>对照历史，看看当前估值是高还是低。</p>
     <div class="actions">
-     <a class="pill" href="#try">试试估值 <svg><use href="#arrow"/></svg></a>
+     <a class="pill" href="#explore">看看怎么用 <svg><use href="#arrow"/></svg></a>
      <a href="#film" id="watch"><svg><use href="#circle-play"/></svg>看宣传片 <small>00:20</small></a>
     </div>
    </div>
@@ -59,16 +59,46 @@
     <div class="emblem"><img src="media/disc.webp" fetchpriority="high" width="1680" height="1680" alt=""><div class="reflection"></div></div>
    </div>
   </div>
-  <a class="down" href="#try" aria-label="向下体验估值"><svg viewBox="0 0 24 24"><path d="m5 9 7 7 7-7"/></svg></a>
+  <a class="down" href="#explore" aria-label="向下查看产品图解"><svg viewBox="0 0 24 24"><path d="m5 9 7 7 7-7"/></svg></a>
+ </section>
+ <section id="explore" class="tour">
+  <div class="wrap">
+   <div class="heading">
+    <p class="eyebrow">Product tour</p>
+    <h2>红利低波，现在贵吗？</h2>
+    <p class="lead">先看估值，再对照历史，读懂判断依据。</p>
+   </div>
+   <div class="gallery">
+    <div class="display">
+     <button class="picture" aria-label="放大当前图片" aria-haspopup="dialog">
+      <img id="frame" src="media/1.webp?v=2" alt="红利指数观察 · 每日估值追踪" loading="lazy" width="1920" height="1200">
+      <svg><use href="#expand"/></svg>
+     </button>
+     <div class="rail">
+      <button class="previous" aria-label="上一张"><svg><use href="#arrow"/></svg></button>
+      <span class="count">01 / 06</span><button class="next" aria-label="下一张"><svg><use href="#arrow"/></svg></button>
+      <button id="gallery-auto">暂停轮播</button>
+     </div>
+    </div>
+    <div class="steps" role="group" aria-label="图解章节">
+     <button aria-pressed="true"><b>01</b>每日估值追踪<span>一张看板，跟踪中证红利和红利低波。</span></button>
+     <button aria-pressed="false"><b>02</b>先看估值<span>选中红利低波。看板会给出当日的估值参考，并说明影响判断的主要因素。</span></button>
+     <button aria-pressed="false"><b>03</b>点开判断依据<span>这一天，股息率处在合理区间，两项利差却都显示低估。点开各项指标，就能分别核对。</span></button>
+     <button aria-pressed="false"><b>04</b>查看历史走势<span>点开股息率，沿着曲线回看过去的变化。图中的虚线标出了这段时间的中位数。</span></button>
+     <button aria-pressed="false"><b>05</b>换个区间对照<span>同一天的股息率，在近一年里对应低估，放到近十年里则属于合理。换个区间，参照也会变。</span></button>
+     <button aria-pressed="false"><b>06</b>自动更新与归档<span>云端每天核对数据，等同一交易日的数据齐全后再归档。点开看板右上角的时钟，可以查看更新记录。</span></button>
+    </div>
+   </div>
+  </div>
  </section>
  <section id="try" class="experience">
   <div class="wrap pair">
    <div class="copy">
     <p class="eyebrow">Try it</p>
-    <h2 id="yield-title">股息率 <span id="rate">5.02%</span>，<br>算便宜吗？</h2>
-    <h2 id="gap-title" hidden>比国债高出<br><span id="delta"></span> 个百分点。</h2>
-    <p class="lead" id="yield-copy">试试把近十年换成近一年。股息率没变，它在历史中的位置却变了。</p>
-    <p class="lead" id="gap-copy" hidden></p>
+    <h2 id="yield-title">换个区间，<br><span>估值会变吗？</span></h2>
+    <h2 id="gap-title" hidden>换个区间，<br><span>利差算高吗？</span></h2>
+    <p class="lead" id="yield-copy">试试在近一年和近十年之间切换。股息率不变，看看表盘上的估值分位怎么变。</p>
+    <p class="lead" id="gap-copy" hidden>股息率与国债收益率相差 <span id="delta"></span> 个百分点。切换区间，看看这个差距在历史上算不算大。</p>
     <div class="options">
      <div class="choice" role="group" aria-label="选择指数" data-field="code"><span>指数</span><button data-value="H30269" aria-pressed="true">红利低波</button><button data-value="000922" aria-pressed="false">中证红利</button></div>
      <div class="choice" role="group" aria-label="选择指标" data-field="metric"><span>指标</span><button data-value="dy" aria-pressed="true">股息率 2</button><button data-value="gap" aria-pressed="false">股息率差</button></div>
@@ -93,48 +123,18 @@
    </div>
   </div>
  </section>
- <section id="explore" class="tour">
-  <div class="wrap">
-   <div class="heading">
-    <p class="eyebrow">Product tour</p>
-    <h2>“低估”两个字，从哪儿来？</h2>
-    <p class="lead">从收盘数据到判断依据，跟着红利低波的 5.02% 看一遍。</p>
-   </div>
-   <div class="gallery">
-    <div class="display">
-     <button class="picture" aria-label="放大当前图片" aria-haspopup="dialog">
-      <img id="frame" src="media/1.webp" alt="5.02% 的股息率算便宜吗" loading="lazy" width="1920" height="1200">
-      <svg><use href="#expand"/></svg>
-     </button>
-     <div class="rail">
-      <button class="previous" aria-label="上一张"><svg><use href="#arrow"/></svg></button>
-      <span class="count">01 / 06</span><button class="next" aria-label="下一张"><svg><use href="#arrow"/></svg></button>
-      <button id="gallery-auto">暂停轮播</button>
-     </div>
-    </div>
-    <div class="steps" role="group" aria-label="图解章节">
-     <button aria-pressed="true"><b>01</b>先看股息率<span>红利低波的股息率 2 为 5.02%，按指数权重计算。</span></button>
-     <button aria-pressed="false"><b>02</b>每天自动归档<span>云端核对中证估值、收盘点位和中债利率的日期，数据齐全后入库。</span></button>
-     <button aria-pressed="false"><b>03</b>与国债比一比<span>减去十年期国债收益率 1.5054%，股息率差为 3.5146 个百分点。</span></button>
-     <button aria-pressed="false"><b>04</b>找到低估门槛<span>按这十年的数据，利差达到 3.1311 个百分点就进入低估区间。当天的利差已经超过门槛。</span></button>
-     <button aria-pressed="false"><b>05</b>换个时间区间<span>只看近一年，股息率的估值分位是 13.17%。放回近十年，则是 50.43%。</span></button>
-     <button aria-pressed="false"><b>06</b>看清判断依据<span>这次利差较大，主要因为国债利率偏低。如果利率回升，这一优势可能减弱。</span></button>
-    </div>
-   </div>
-  </div>
- </section>
  <section id="film" class="cinema">
   <div class="wrap">
    <div class="heading">
     <p class="eyebrow">In action</p>
-    <h2>打开看板，查一次估值。</h2>
+    <h2>看看实际操作。</h2>
    </div>
    <div class="versions" role="group" aria-label="选择影片">
     <button aria-pressed="true" data-film="film">宣传片 <small>00:20</small></button>
     <button aria-pressed="false" data-film="walkthrough">操作实录 <small>00:46</small></button>
    </div>
    <div class="player">
-    <video id="movie" preload="none" playsinline muted controls poster="media/poster.jpg" src="media/film.mp4" aria-label="红利观察宣传片"></video>
+    <video id="movie" preload="none" playsinline muted controls poster="media/poster.jpg" src="media/film.mp4" aria-label="红利指数观察宣传片"></video>
     <div id="line" hidden></div>
     <div id="media-status" role="status" hidden>影片未能加载。<button id="retry">重新播放</button> · <a href="media/film.mp4" target="_blank" rel="noopener">打开原片 ↗</a></div>
     <div class="movie-info"><p id="about">历史数据演示 · 含创意动画与模拟机壳</p><button id="alternate" hidden>切换片源</button><button id="sound">开启声音</button><button id="cc" hidden aria-pressed="true">中文字幕</button></div>
@@ -149,18 +149,18 @@
    <details><summary>股息率 1 和股息率 2，应该看哪个？</summary><p>股息率 1 按样本公司的分红总额和总市值计算，大市值公司影响更大。股息率 2 按指数权重汇总，更贴近跟踪该指数的持仓结构，所以看板优先展示它。基金实际派息还要看分红规则和费用。</p></details>
    <details><summary>为什么股息率合理，利差却低估？</summary><p>股息率差等于股息率 2 减去十年期国债收益率。即使股息率没变，国债利率下降也会拉大利差。两项指标分别和各自的历史比较，估值分位低于 30% 时进入低估区间，包含严重低估。</p></details>
    <details><summary>“低估”意味着应该买入吗？</summary><p>低估只描述一个指标相对自身历史的位置。看板会结合股息率、两项利差和市盈率给出参考。分红和盈利可能变化，历史分位不能预测收益，也没有考虑你的仓位和风险承受能力。</p></details>
-   <details><summary>历史数据和分档方法来自哪里？</summary><p>早期历史取自葫芦军师原工具的公开存档，未逐日独立核验。分档参考其《红利基金加权估值跟踪方法》和原工具，低估距离及综合判断由红利观察补充。可以在<a href="https://rapid-kernel-5n7v.here.now/guide.html" target="_blank" rel="noopener">指标手册 ↗</a>查看公式和边界。</p></details>
+   <details><summary>历史数据和分档方法来自哪里？</summary><p>早期历史取自葫芦军师原工具的公开存档，未逐日独立核验。分档参考其《红利基金加权估值跟踪方法》和原工具，低估距离及综合判断由红利指数观察补充。可以在<a href="https://rapid-kernel-5n7v.here.now/guide.html" target="_blank" rel="noopener">指标手册 ↗</a>查看公式和边界。</p></details>
   </div>
  </section>
  <section class="end">
   <div class="wrap">
-   <div><p class="eyebrow">Dividend Watch</p><h2>看看今天的<br>红利估值<span>。</span></h2>
+   <div><p class="eyebrow">Dividend Watch</p><h2>看看今天的<br>指数估值<span>。</span></h2>
    <a class="pill" href="https://rapid-kernel-5n7v.here.now/" target="_blank" rel="noopener">打开看板 <svg><use href="#launch"/></svg></a></div>
    <img src="media/stack.webp" alt="" width="1100" height="1100" loading="lazy">
   </div>
  </section>
 </main>
-<dialog aria-label="红利观察图集" id="lightbox">
+<dialog aria-label="红利指数观察图集" id="lightbox">
  <button id="close" aria-label="关闭图集" autofocus><svg><use href="#x"/></svg></button>
  <img id="large" alt="">
  <div class="rail"><button class="previous" aria-label="上一张"><svg><use href="#arrow"/></svg></button><span class="count" aria-live="polite"></span><button class="next" aria-label="下一张"><svg><use href="#arrow"/></svg></button></div>

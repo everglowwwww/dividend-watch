@@ -86,9 +86,7 @@ function readGauge() {
   const format = v => v.toFixed(spread ? 4 : 2) + unit
   $('#yield-title').hidden = $('#yield-copy').hidden = spread
   $('#gap-title').hidden = $('#gap-copy').hidden = !spread
-  $('#rate').textContent = sample.dy.toFixed(2)+'%'
   $('#delta').textContent = sample.gap.toFixed(4)
-  $('#gap-copy').textContent = '股息率 '+sample.dy.toFixed(2)+'% 减去十年期国债收益率 '+sample.bond.toFixed(4)+'%，得到股息率差。'
   $('#window').textContent = '近 '+years+' 年估值分位'
   $('#rank').textContent = rank.toFixed(2)
   $('#grade').textContent = grade
@@ -122,7 +120,7 @@ function slide(index, manual=true) {
   steps.forEach((b,i)=>pressed(b,i===pos))
   for (const img of [$('#frame'),$('#large')]) {
     if (img.id==='large' && !dialog.open) continue
-    img.src = 'media/'+(pos+1)+'.webp'
+    img.src = 'media/'+(pos+1)+'.webp?v=2'
     img.alt = steps[pos].querySelector('span').textContent
   }
   all('.count').forEach(el=>el.textContent=String(pos+1).padStart(2,'0')+' / 06')
@@ -254,10 +252,10 @@ function bindVideo() {
   sound.textContent='开启声音'
   alternate.hidden=selected!=='film'||!webm
   statusBox.hidden=true
-  statusBox.querySelector('a').href='media/'+selected+'.mp4'
+  statusBox.querySelector('a').href='media/'+selected+'.mp4'+(selected==='film'?'':'?v=2')
   if(selected==='film') cancelMonitor=monitorFilm(v)
   v.onerror=()=>{ if(v===movie) recoverFilm() }
-  v.src='media/'+(selected==='film'?filmSource:'walkthrough.mp4')
+  v.src='media/'+(selected==='film'?filmSource:'walkthrough.mp4?v=2')
   videoObserver.observe(v)
 }
 const videoObserver=new IntersectionObserver(entries=>{
@@ -278,8 +276,8 @@ function replaceMovie(type) {
   const demo=type==='walkthrough'
   const next=movie.cloneNode(false)
   next.removeAttribute('src')
-  next.poster='media/'+(demo?'walkthrough':'poster')+'.jpg'
-  next.setAttribute('aria-label',demo?'红利观察操作实录':'红利观察宣传片')
+  next.poster='media/'+(demo?'walkthrough.jpg?v=2':'poster.jpg')
+  next.setAttribute('aria-label',demo?'红利指数观察操作实录':'红利指数观察宣传片')
   movie.replaceWith(next)
   movie=next
   track=null
