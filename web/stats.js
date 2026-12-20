@@ -46,6 +46,14 @@ const stats = (() => {
     result.push({level:previous,min:lower,max:null})
     return result
   }
-  return {windowOf,distribution,level,bands}
+  function lowEntry(rows,k,value) {
+    const intervals=bands(rows,k), reverse=reversed(k)
+    const threshold=intervals.find(s=>reverse?s.level<2:s.level>=2)?.min
+    if(!Number.isFinite(threshold))return null
+    return {threshold,operator:reverse?'≥':'<',direction:reverse?'↑':'↓',
+      active:level(distribution(rows,k).rank(value))<2,
+      distance:Math.max(0,reverse?threshold-value:value-threshold)}
+  }
+  return {windowOf,distribution,level,bands,lowEntry}
 })()
 if(typeof module!=='undefined') module.exports=stats

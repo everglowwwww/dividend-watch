@@ -92,6 +92,12 @@ figcaption span{font-size:12px;font-weight:400;color:var(--muted)}
 .spark{display:block;width:100%;height:30px;overflow:visible}
 .position{color:#a3a3aa;font-size:13px;grid-column:1/-1}
 .position b{color:#e2e2e6;font-size:14px;margin-left:4px}
+.entry-note{display:grid;gap:3px;margin-top:10px;color:#99999f;font-size:12px;line-height:1.5;font-variant-numeric:tabular-nums}
+.entry-note span{overflow-wrap:anywhere}
+.entry-distance{color:#bcbcc2}
+.entry-distance.entered{color:#75b99d}
+.entry-key{padding:0 var(--inset) 15px;color:#88888f;font-size:11px;margin-top:-10px}
+.entry-key a{color:#b6b6bd;margin-left:5px}
 .badge{font-size:13px;font-weight:510;color:#bdbdc2}
 .l0,.l1{color:var(--down)}.l3,.l4{color:var(--up)}
 .metric .badge{font-size:13px}

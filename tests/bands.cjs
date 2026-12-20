@@ -22,6 +22,16 @@ function verify(rows,k){
 for(const [code,values]of Object.entries(archive)){
  const rows=stats.windowOf(Object.entries(values).sort().map(([d,r])=>[d,...r]),10);
  for(const k of [2,3,4,5])verify(rows,k);
+ for(const k of [2,3,4,5]){
+  const entry=stats.lowEntry(rows,k,rows.at(-1)[k]);
+  assert.equal(entry.active,stats.level(stats.distribution(rows,k).current)<2);
+  for(const delta of [-0.00001,0,0.00001]){
+   const value=entry.threshold+delta;
+   const result=stats.lowEntry(rows,k,value);
+   assert.equal(result.active,stats.distribution(rows,k).rank(value)<30);
+   assert.equal(result.active,k===2?value<entry.threshold:value>=entry.threshold);
+  }
+ }
  console.log(code,rows.length,[2,3,4,5].map(k=>({metric:k,bands:stats.bands(rows,k)})));
 }
 for(const k of [2,3,4,5]){

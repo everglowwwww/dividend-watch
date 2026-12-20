@@ -28,6 +28,16 @@ const percent=v=>Number.isFinite(v)?fmt(v)+'%':'—'
 const number=v=>v.toLocaleString('en-US',{minimumFractionDigits:2,maximumFractionDigits:2})
 const val=(k,v)=>k===1?number(v):fmt(v,k===8?4:2)+units[k]
 const badge=p=>`<span class="badge l${stats.level(p)}">${grades[stats.level(p)]}</span>`
+const compact=v=>Number(v.toFixed(4)).toLocaleString('en-US',{minimumFractionDigits:2,maximumFractionDigits:4})
+function entryNote(k,value){
+  const entry=stats.lowEntry(view.rows,k,value)
+  if(!entry)return ''
+  const range=`${entry.operator} ${compact(entry.threshold)}${k===2?'倍':k===3?'%':''}`
+  const distanceUnit=k===2?'倍':'个百分点'
+  const state=entry.active?(view.p[k]<10?'已在严重低估区':'已在低估区'):
+    entry.distance===0?'当前在边界，需低于门槛':`距门槛 ${entry.direction} ${compact(entry.distance)}${distanceUnit}`
+  return `<div class="entry-note" title="门槛 ${compact(entry.threshold)}${units[k]}。按本指数近十年计算，低估区间包含严重低估，对应估值分位低于30%。距离为指标值与门槛的差，不是指数需要涨跌的幅度。市盈率必须低于门槛才进入低估区。"><span class="entry-range">低估区间 ${range}</span><span class="entry-distance ${entry.active?'entered':''}">${state}</span></div>`
+}
 const setActive=(el,check)=>el.querySelectorAll('button').forEach(b=>{
   const flag=check(b)
   b.classList.toggle('active',flag)
@@ -120,6 +130,7 @@ function render(){
   $('bond').textContent=val(8,last[8])
   spreadDistribution(view)
   $('csi').href='https://www.csindex.com.cn/zh-CN/indices/index-detail/'+code
+  $('entryGuide').href='/guide.html?code='+code+'#standards'
   setActive($('indices'),b=>b.dataset.code===code)
   setActive($('ranges'),b=>+b.dataset.y===years)
   dist={}
@@ -133,6 +144,7 @@ function render(){
         <span class="trace" title="最近 60 个交易日">${spark(k)}</span>
         <span class="position">十年分位 <b>${fmt(p)}%</b></span>
       </button>
+      ${entryNote(k,last[k])}
     </div>`
   }).join('')
   $('rangeText').textContent=`${dateText(rows[0][0])} 至 ${dateText(rows.at(-1)[0])} · ${rows.length} 个交易日`
