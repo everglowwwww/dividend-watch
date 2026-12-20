@@ -1,0 +1,22 @@
+name: Dividend data check
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: '37 13 * * *'
+permissions:
+  contents: write
+concurrency:
+  group: dividend-daily
+  cancel-in-progress: false
+jobs:
+  daily:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 6
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-python@v6
+        with:
+          python-version: '3.12'
+      - name: Fetch, validate and save
+        run: bash scripts/check.sh
